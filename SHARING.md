@@ -1,7 +1,7 @@
 # What you agree to when you share a team
 
-As of 29 December 2026. It applies to every team you share here, with the form on
-[Jinson's site](https://jinson.everybodyai.dev/#teams) or with a pull request. "The team" is everything in what you send: the
+As of 29 December 2026. It applies to every team you share here, with the form for it or
+with a pull request. "The team" is everything in what you hand in: the
 experts, their instructions, their helpers, and what you write about them.
 
 **You made it.**

@@ -1,0 +1,46 @@
+name: Share a team
+description: Hand in a team of experts you made, for everybody to use
+title: "Team: "
+labels: [team]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for sharing. **This is public as soon as you send it.** Export the team from Jinson first: *Experts*, *Export or import*, tick the team, and leave the history out. Then read it through: your name, keys and anything private must not be in it. `look.py` in this repository shows what is in a file.
+  - type: input
+    id: name
+    attributes:
+      label: Name of the team
+    validations:
+      required: true
+  - type: textarea
+    id: about
+    attributes:
+      label: What it does, and what it needs
+      description: "For example: an extension, a program, or a certain system. If a part of it is somebody else's, name the part, its author and its license."
+    validations:
+      required: true
+  - type: textarea
+    id: file
+    attributes:
+      label: The file
+      description: Drop the `.jinson.zip` that Jinson exported into this field, and wait until its link is there.
+    validations:
+      required: true
+  - type: input
+    id: by
+    attributes:
+      label: Name to show with it
+      description: If we accept it. Leave this empty to be shown without a name.
+  - type: checkboxes
+    id: agreed
+    attributes:
+      label: You confirm
+      description: The whole of it, in short sentences, is in [SHARING.md](https://github.com/everybodyai/jinson-teams/blob/main/SHARING.md).
+      options:
+        - label: I made this team myself and copied it from nobody. If a part of it is somebody else's, I may share it and have named it above.
+          required: true
+        - label: It is free for all. Everybody may use, change and share it for any purpose, without paying, asking or naming me. I make no claims for it, and I agree to SHARING.md.
+          required: true
+        - label: Nothing private is in it, and I know that it is public at once.
+          required: true

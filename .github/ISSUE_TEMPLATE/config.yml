@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: A security problem, or something of yours to be taken down
+    url: https://github.com/everybodyai/jinson-teams#readme
+    about: Please write to hello@everybodyai.dev instead of opening an issue.
+  - name: A problem with Jinson itself
+    url: https://github.com/everybodyai/jinson/issues/new/choose
+    about: Jinson has its own list of issues.

@@ -38,7 +38,10 @@ None yet. Yours can be the first.
 out. Then run `python3 look.py` on the file, or import it again, and read it through: your name, your folders, keys and
 anything private must not be in it. What you share here is public at once, and copies may stay even if it is removed later.
 
-**Then open a pull request** that adds a folder of its own under `submissions/`:
+**Then hand it in:** [Share a team](https://github.com/everybodyai/jinson-teams/issues/new?template=share-a-team.yml) is a short form
+where you drop the file. You need a free GitHub account.
+
+If you know your way around GitHub, you can open a pull request instead. It adds a folder of its own under `submissions/`:
 
 ```
 submissions/garden-team/
@@ -46,10 +49,7 @@ submissions/garden-team/
   about.md                 what the team does, what it needs, and who made it
 ```
 
-You can do it all on GitHub: open [submissions](submissions), choose **Add file**, then **Upload files**, and drop a folder
-with both files there. GitHub makes your copy and offers the pull request.
-
-**What happens then.** We look at it, and may ask you something in the pull request. If we accept it, we move it to `teams/`
+**What happens then.** We look at it, and may ask you something there. If we accept it, we move it to `teams/`
 and add it to this page and to [Jinson's site](https://jinson.everybodyai.dev/#teams) by hand, so it takes a while. We don't
 take a team that hides what it does, sends data where one wouldn't expect it, gets around Jinson's permissions, or is made to harm
 or deceive people. We may also say no for other reasons.

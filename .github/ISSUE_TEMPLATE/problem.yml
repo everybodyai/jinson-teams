@@ -1,0 +1,17 @@
+name: A problem with a team
+description: Something doesn't work, or isn't what it says
+labels: [problem]
+body:
+  - type: input
+    id: team
+    attributes:
+      label: Which team
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: Issues are public. Leave out names, keys and anything private.
+    validations:
+      required: true
