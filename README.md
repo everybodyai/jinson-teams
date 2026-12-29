@@ -54,7 +54,12 @@ and add it to this page and to [Jinson's site](https://jinson.everybodyai.dev/#t
 take a team that hides what it does, sends data where one wouldn't expect it, gets around Jinson's permissions, or is made to harm
 or deceive people. We may also say no for other reasons.
 
-**License.** By sharing a team you say that you may do so, and you share it under the [MIT License](LICENSE).
+**What you agree to.** You made the team yourself and copied it from nobody, and it is free for all: everybody may use, change
+and share it for any purpose, without paying, asking or naming you. You make no claims for it. The whole of it, in short
+sentences, is in [SHARING.md](SHARING.md); please read it before you share.
+
+**Licenses.** Our four teams, and the rest of this repository, are under the [MIT License](LICENSE). Teams that others shared are
+under [MIT No Attribution](LICENSE-SHARED).
 
 **A problem with a team?** [Open an issue](https://github.com/everybodyai/jinson-teams/issues). If it is a security problem,
 or something of yours should be taken down, write to [hello@everybodyai.dev](mailto:hello@everybodyai.dev) instead.
