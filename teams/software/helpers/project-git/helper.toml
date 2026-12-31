@@ -1,0 +1,9 @@
+name = "project-git"
+version = 4
+entry = "project_git.py"
+interpreter = "python3"
+inputs = ["JSON: do (start, save, history, changes, versions, branches, branch, merge, undo, mark), project, what, path, since, branch, commit, version"]
+outputs = ["what was saved, changed or merged"]
+requires = ["folder:~/Documents/Jinson teams"]
+minutes = 2
+author = "user"

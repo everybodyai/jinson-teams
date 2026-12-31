@@ -1,0 +1,9 @@
+{
+  "projects": "{{THEIR_HOME}}/Documents/Jinson teams/projects",
+  "who": "Packaging engineer",
+  "write": [
+    "README.md",
+    "RELEASES.md"
+  ],
+  "may": []
+}

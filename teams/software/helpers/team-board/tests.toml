@@ -1,0 +1,20 @@
+[[case]]
+name = "reads what is for one of them"
+args = ["--here"]
+input = '{"do": "read", "project": "demo", "to": "Developer"}'
+files = { "demo/TEAM.md" = "# What the team says about demo\n\n### 1. Tester to Developer, 2026-12-25 10:00\n\nIt fails.\n\n### 2. Developer to Tester, 2026-12-25 10:05\n\nMended.\n" }
+output = "1. Tester to Developer, 2026-12-25 10:00\n\nIt fails."
+
+[[case]]
+name = "nothing was said yet"
+args = ["--here"]
+input = '{"do": "read", "project": "demo"}'
+files = { "demo/SPEC.md" = "x\n" }
+output = "Nothing yet."
+
+[[case]]
+name = "says something to the others"
+args = ["--here"]
+input = '{"do": "say", "project": "demo", "text": "The plan is in SPEC.md."}'
+files = { "demo/SPEC.md" = "x\n" }
+output = "Said to everyone."

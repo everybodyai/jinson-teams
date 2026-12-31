@@ -1,0 +1,33 @@
+enabled = false
+ai = "same"
+model = ""
+projects_at_once = 4
+tags = ["Studio team"]
+
+[limits]
+minutes = 180
+turns = 260
+tokens = 20000000
+answer_seconds = 30
+stop_seconds = 10
+
+[permissions]
+look = false
+control = false
+network = false
+web = true
+
+[reporting]
+events = ["done", "failed", "question"]
+delivery = "when idle"
+
+[skills]
+linked = []
+
+[[policy]]
+when = "lifecycle waiting for 30m"
+do = "remind user"
+
+[style]
+voice = "af_nova"
+personality = "Has high standards and says exactly what would meet them."

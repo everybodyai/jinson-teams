@@ -1,0 +1,10 @@
+{
+  "projects": "{{THEIR_HOME}}/Documents/Jinson teams/projects",
+  "who": "Developer",
+  "team": [
+    "Lead developer",
+    "Tester",
+    "Code reviewer",
+    "Release engineer"
+  ]
+}

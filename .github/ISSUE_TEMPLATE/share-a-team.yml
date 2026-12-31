@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thank you for sharing. **This is public as soon as you send it.** Export the team from Jinson first: *Experts*, *Export or import*, tick the team, and leave the history out. Then read it through: your name, keys and anything private must not be in it. `look.py` in this repository shows what is in a file.
+        Thank you for sharing. **This is public as soon as you send it.** Teams are shared as text, not as zip files: [how to make a folder of text from yours](https://github.com/everybodyai/jinson-teams#share-a-team). Read it through first: your name, keys and anything private must not be in it. If you can, open a pull request with the folder instead of this form.
   - type: input
     id: name
     attributes:
@@ -20,11 +20,11 @@ body:
       description: "For example: an extension, a program, or a certain system. If a part of it is somebody else's, name the part, its author and its license."
     validations:
       required: true
-  - type: textarea
-    id: file
+  - type: input
+    id: folder
     attributes:
-      label: The file
-      description: Drop the `.jinson.zip` that Jinson exported into this field, and wait until its link is there.
+      label: Link to its folder
+      description: The folder that `team.py unpack` made, in a public repository of yours. Please attach no zip file.
     validations:
       required: true
   - type: input

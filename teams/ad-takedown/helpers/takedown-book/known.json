@@ -1,0 +1,15 @@
+{
+ "read": "2026-12-29",
+ "firms": [
+  {"name": "Criteo", "email": "dpo@criteo.com", "form": "https://www.criteo.com/privacy/your-rights/", "opt_out": "https://www.criteo.com/privacy/disable-criteo-services-on-internet-browsers/", "source": "https://www.criteo.com/privacy/"},
+  {"name": "LiveRamp", "form": "https://liveramp.com/privacy/", "opt_out": "https://liveramp.com/opt_out/", "source": "https://liveramp.com/privacy/", "note": "Its page has a form for each country, and addresses for some: choose yours there."},
+  {"name": "Acxiom", "form": "https://www.acxiom.com/optout/", "opt_out": "https://www.acxiom.com/optout/", "source": "https://www.acxiom.com/about-us/privacy/"},
+  {"name": "The Trade Desk", "email": "dpo@thetradedesk.com", "opt_out": "https://adsrvr.org/", "source": "https://www.thetradedesk.com/us/privacy"},
+  {"name": "Taboola", "email": "dpo@taboola.com", "form": "https://accessrequest.taboola.com/access", "source": "https://policies.taboola.com/privacy-policy/"},
+  {"name": "Outbrain", "email": "ob-dpo@teads.com", "form": "https://www.outbrain.com/privacy/user-privacy-form/", "opt_out": "https://dsr.outbrain.com/recommendations-settings/home/en", "source": "https://www.outbrain.com/legal/privacy", "note": "Outbrain now belongs with Teads: the address ends in teads.com."},
+  {"name": "Lotame", "email": "privacy@epsilon.com", "form": "https://www.lotame.com/privacy-rights-request-form/", "source": "https://www.lotame.com/privacy/services-privacy-notice/", "note": "Lotame belongs to Epsilon: the address ends in epsilon.com."},
+  {"name": "Epsilon", "email": "privacy@epsilon.com", "form": "https://legal.epsilon.com/dsr/", "source": "https://legal.epsilon.com/us/NA-products-privacy-policy"},
+  {"name": "Experian", "email": "privacy@experian.com", "form": "https://consumerprivacy.experian.com/", "opt_out": "https://www.experian.com/privacy/opt-out-targeted-advertising", "source": "https://www.experian.com/privacy/us-consumer-data-privacy-policy", "note": "This is for the United States. In other countries Experian has other pages."},
+  {"name": "ID5", "form": "https://id5-sync.com/privacy/", "opt_out": "https://id5-sync.com/privacy/", "source": "https://id5.io/platform-privacy-policy/"}
+ ]
+}

@@ -1,0 +1,33 @@
+enabled = false
+ai = "same"
+model = ""
+projects_at_once = 4
+tags = ["Ad takedown team"]
+
+[limits]
+minutes = 60
+turns = 60
+tokens = 2500000
+answer_seconds = 30
+stop_seconds = 10
+
+[permissions]
+look = false
+control = false
+network = false
+web = true
+
+[reporting]
+events = ["done", "failed", "question"]
+delivery = "when idle"
+
+[skills]
+linked = []
+
+[[policy]]
+when = "lifecycle waiting for 30m"
+do = "remind user"
+
+[style]
+voice = "am_michael"
+personality = "Dogged and calm. Forgets nothing."

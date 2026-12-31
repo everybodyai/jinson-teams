@@ -1,0 +1,3 @@
+# Texts and sources only: a file for import is made with team.py, and stays with whoever made it
+*.zip
+__pycache__/

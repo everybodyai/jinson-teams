@@ -1,0 +1,52 @@
+[workflow]
+initial = "agreeing"
+
+[[workflow.state]]
+name = "agreeing"
+description = "the Domain analyst finds out with the user what this milestone brings"
+next = ["designing"]
+minutes = 90
+forceable = false
+report_on_enter = false
+notify_user = false
+final = false
+
+[[workflow.state]]
+name = "designing"
+description = "the user chooses from mock-ups and looks, and the papers are made to fit"
+next = ["making", "agreeing"]
+minutes = 120
+forceable = false
+report_on_enter = false
+notify_user = false
+final = false
+
+[[workflow.state]]
+name = "making"
+description = "the developers write it while the tests are written"
+next = ["proving", "designing"]
+minutes = 120
+forceable = false
+report_on_enter = false
+notify_user = false
+final = false
+
+[[workflow.state]]
+name = "proving"
+description = "tests, design and code are gone through in rounds until all three pass"
+next = ["releasing", "making"]
+minutes = 180
+forceable = true
+report_on_enter = false
+notify_user = false
+final = false
+
+[[workflow.state]]
+name = "releasing"
+description = "it is built and marked as a version, and the user is told"
+next = ["proving"]
+minutes = 45
+forceable = false
+report_on_enter = false
+notify_user = false
+final = true

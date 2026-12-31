@@ -1,0 +1,10 @@
+{
+  "projects": "{{THEIR_HOME}}/Documents/Jinson teams/projects",
+  "who": "Window developer",
+  "write": [
+    "src/main.py",
+    "src/ui/__init__.py",
+    "src/ui/page_*.py"
+  ],
+  "may": []
+}

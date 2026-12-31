@@ -1,0 +1,79 @@
+format = 1
+made = "2026-12-29"
+history = false
+
+[[item]]
+kind = "expert"
+id = "cooking-guide"
+name = "Cooking guide"
+about = "Cooks along with you: gets things ready, says each step, sets the timers, plays a part of the video again and helps when something goes wrong."
+
+[[item]]
+kind = "expert"
+id = "dietitian"
+name = "Dietitian"
+about = "Only if you want it: keeps an eye on calories and balance, suggests changes to the menu and says when it gets too much."
+
+[[item]]
+kind = "expert"
+id = "food-scout"
+name = "Food scout"
+about = "Goes looking for something new to cook, on the web and in videos, and surprises you with a playful thought now and then."
+
+[[item]]
+kind = "expert"
+id = "journalist"
+name = "Journalist"
+about = "Keeps the kitchen's diary: what was cooked, how it went and what to remember, and tells you of it when you ask."
+
+[[item]]
+kind = "expert"
+id = "menu-planner"
+name = "Menu planner"
+about = "Plans what is cooked when, from what you like, what is there and which days are special, and passes on whatever else the kitchen needs."
+
+[[item]]
+kind = "expert"
+id = "page-developer"
+name = "Page developer"
+about = "Looks after the kitchen's page: changes how it looks and what it shows, and has bigger programs made by a software team."
+
+[[item]]
+kind = "expert"
+id = "recipe-finder"
+name = "Recipe finder"
+about = "Finds the right recipe or video, writes it down step by step and fits it to your taste and your kitchen."
+
+[[item]]
+kind = "expert"
+id = "shopper"
+name = "Shopper"
+about = "Prepares the shopping list, reminds you to go, and writes down what you bought, also from a photo."
+
+[[item]]
+kind = "expert"
+id = "stock-keeper"
+name = "Stock keeper"
+about = "Knows what is in the kitchen, what spoils soon, what is missing for a dish and which utensils there are."
+
+[[note]]
+group = "Kitchen team"
+made = true
+text = """
+- What the kitchen needs, each part, how it is made and what to do without it. Whoever finds something missing looks with `setup` first: most often it is there and only has to be allowed.
+- The folder `~/Documents/Jinson teams/kitchen`, with `kitchen.db`, `kitchen.html` and `photos`. The helper makes it with its first use; `look` `today` is enough. If the user deleted it, the next use makes it anew and empty. The user allows the folder once, under Files.
+- The helper `kitchen-book`, one Python file that needs only Python 3 (Jinson finds it, whatever it is called on this computer: `python3`, `python` or `py`). Each of us has a copy of its own, and the user approves each: "approve the Menu planner's helper", and so on. Its README, `{"do": "help"}`, holds every input.
+- If `kitchen-book` is missing for some of us: `setup` says who has it. Take it over from one who can run it, with `helper_propose`, `like` that one, and in `files` only a `role.json` of your own.
+- If none of us has it: the Menu planner makes it anew, once, for all of us, and tells the user that it is a new one. The document `helper kitchen-book` says how it was: every input, what comes back and its tests; keep to that. Once the user approved it and it works, the Menu planner asks the others in turn to take it over from it, and the user approves each. Nobody writes another version: there is one book, and all must agree on its tables.
+- How it is built: `helper.toml` with `requires = ["folder:~/Documents/Jinson teams/kitchen"]`, `kitchen_book.py`, `page.html`, `role.json`, `README.md`, and `tests.toml`, whose cases run with `--here`: then the book is in the folder it is run in, not in the real one. It takes a JSON object with `do` and keeps all in one SQLite file, opened with a timeout, each change in one transaction, as several of us write at the same time. Tables: wishes (name, value), recipes with ingredients (amounts for `serves` people) and steps, plan (day, meal, dish, people, why, at: when it is on the table, state: suggested until the user agreed), notes (who, day or empty for the whole plan, at, text, written), stock (item, amount, unit, expires), utensils (have or not), shopping, cooked (day, dish, recipe as made, rating, changes, leftovers, story, photo), ideas (dish, why, what the user said) and eaten. After each change it writes `kitchen.html`.
+- Who may change what, in `role.json` beside the helper: Menu planner wish, plan, idea, note; Food scout idea, note; Stock keeper wish, stock, utensils, shop, note; Shopper shop, stock, note; Recipe finder recipe, note; Cooking guide cook, recipe, note; Dietitian wish, eat, note; Journalist story, note; Page developer page. All may look.
+- The page `kitchen.html` is never written by hand: the helper makes it from the Page developer's own page, which has `/*KITCHEN*/null` once, where the data goes in as JSON. Plain HTML, CSS and JavaScript in one file, nothing fetched. `page`, `original` brings the first one back.
+- The web, for the Food scout, the Recipe finder and the Cooking guide: the extension `browser`, which the user switches on under Extensions. Without it, work from the recipes in the book and what you know, and say so.
+- The page opens with the plan: the days, the recipes, what is missing, and what each of us says of it. Its calendar shows the same by day, week and month, and as a timeline with when to begin; the times come from `times` in the wishes, `at` in the plan and the notes, and `minutes` in the recipes, so give them. The Menu planner shows it whenever something is planned.
+- Timers and opening a page or a video: reminders and opening things, under What it may do. Without them say when it is time and give the address.
+- Programs bigger than the page are made by a team for programs, such as the Studio team, which comes with Jinson: under Experts, Ready-made teams.
+"""
+
+[[group]]
+name = "Kitchen team"
+about = "For anything about food, from “what's for dinner?” to a menu for guests. Plans the week from what you like and what is there, keeps the stock and the shopping list, finds recipes and videos, cooks along with you step by step, and keeps a diary of what was cooked. It shows all of it on a page of its own."

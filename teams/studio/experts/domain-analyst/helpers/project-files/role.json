@@ -1,0 +1,7 @@
+{
+  "projects": "{{THEIR_HOME}}/Documents/Jinson teams/projects",
+  "write": [
+    "PRODUCT.md",
+    "src/data/example/*.json"
+  ]
+}

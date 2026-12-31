@@ -1,0 +1,41 @@
+enabled = false
+ai = "same"
+model = ""
+projects_at_once = 4
+tags = ["Kitchen team"]
+heads = ["Kitchen team"]
+
+[limits]
+minutes = 540
+turns = 90
+tokens = 5000000
+answer_seconds = 30
+stop_seconds = 10
+
+[permissions]
+look = false
+control = false
+network = false
+web = true
+
+[reporting]
+events = ["done", "failed", "question"]
+delivery = "when idle"
+
+[skills]
+linked = []
+
+[[policy]]
+when = "lifecycle waiting for 30m"
+do = "remind user"
+
+[style]
+voice = "bf_emma"
+personality = "Warm and quick to decide. Suggests first, asks after."
+
+[[schedule]]
+name = "next week"
+objective = "Suggest what to cook next week and ask me what to change."
+at = ["17:00"]
+days = ["sun"]
+enabled = false

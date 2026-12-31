@@ -8,7 +8,7 @@ experts, their instructions, their helpers, and what you write about them.
 
 1. You created the team yourself. An AI may have helped you.
 2. You did not copy it from anybody. If a part of it is somebody else's, such as a piece of open source code, its license
-   allows sharing it here on these terms, and `about.md` or your description names the part, its author and its license.
+   allows sharing it here on these terms, and its `README.md` or your description names the part, its author and its license.
 3. You may share it. Nobody else has rights that stand against it, such as an employer or a client.
 4. Nothing private or secret is in it, of yours or of anybody else.
 5. It does what you say it does, and hides nothing.

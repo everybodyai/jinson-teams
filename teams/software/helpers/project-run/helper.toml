@@ -1,0 +1,9 @@
+name = "project-run"
+version = 2
+entry = "project_run.py"
+interpreter = "python3"
+inputs = ["JSON: do (check, tests, run, build), project; for run also args, files, stdin, built"]
+outputs = ["what was found, or what the program or its tests said"]
+requires = ["folder:~/Documents/Jinson teams"]
+minutes = 3
+author = "user"

@@ -1,0 +1,17 @@
+[[case]]
+name = "a new book is empty"
+args = ["--here"]
+input = '{"do": "look", "what": "dishes"}'
+output = "No recipes yet."
+
+[[case]]
+name = "no list of what is there unless the user wants one"
+args = ["--here"]
+input = '{"do": "look", "what": "stock"}'
+output = "The user keeps no list of what is there: ask them what they have, when it matters."
+
+[[case]]
+name = "nothing is being cooked"
+args = ["--here"]
+input = '{"do": "look", "what": "cooking"}'
+output = "Nothing is being cooked."

@@ -1,0 +1,6 @@
+{
+  "projects": "{{THEIR_HOME}}/Documents/Jinson teams/projects",
+  "write": [
+    "src/core/*"
+  ]
+}

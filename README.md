@@ -1,7 +1,7 @@
 # Teams of experts for Jinson
 
 [Jinson](https://jinson.everybodyai.dev) is an assistant for your desktop that you talk to. It can hand jobs to experts: AIs
-with a job of their own that work together as a team. Here are teams to download, and the place to share yours.
+with a job of their own that work together as a team. Here are ours, as plain text, and the place to share yours.
 
 ## Our teams
 
@@ -18,11 +18,33 @@ These four also come with Jinson: on the page **Experts**, choose **Ready-made t
 
 None yet. Yours can be the first.
 
+## What a team is
+
+Texts and small programs, all here to read. In a team's folder are:
+
+```
+teams/kitchen/
+  README.md                who is in it, and what it needs
+  jinson.toml              who is in it, what it is for, and how it makes its things
+  experts/shopper/
+    expert.md              what this expert does, in plain words
+    expert.toml            its settings
+    export.toml            what it asks to be allowed
+    helpers/kitchen-book/  what only this expert has of a helper, such as what it may change
+  helpers/kitchen-book/    a helper that several experts use: a program, with its README and tests
+```
+
 ## Use a team
 
-1. Download its `.jinson.zip`. Don't unpack it.
-2. In Jinson, open **Experts**, choose **Export or import**, and pick the file.
-3. Look at what the experts ask for, and at their helpers. Then approve what you agree with, and switch the team on.
+Our four are in Jinson already. For any other:
+
+1. Get this repository: `git clone https://github.com/everybodyai/jinson-teams`, or **Code**, **Download ZIP** above, and
+   unpack it.
+2. Read the team's folder, above all its helpers.
+3. In the repository's folder, run `python3 team.py pack teams/<team>`. It needs Python 3.11 or newer, runs nothing of the
+   team, and makes `<team>.jinson.zip`, the one file that Jinson takes in.
+4. In Jinson, open **Experts**, choose **Export or import**, and pick that file.
+5. Look at what the experts ask for. Then approve what you agree with, and switch the team on.
 
 > [!WARNING]
 > **Look before you trust.** An expert's helpers are programs that run on your computer with your rights. A team arrives
@@ -30,24 +52,20 @@ None yet. Yours can be the first.
 > each one, but we can miss something. Teams can get things wrong and do harm, and you use them at your own risk. See
 > [Jinson's disclaimer](https://jinson.everybodyai.dev/disclaimer).
 
-`python3 look.py <file>.jinson.zip` shows what is in a file without running or unpacking any of it.
-
 ## Share a team
 
-**Before you share it**, export it from Jinson: **Experts**, then **Export or import**. Tick the team, and leave the history
-out. Then run `python3 look.py` on the file, or import it again, and read it through: your name, your folders, keys and
-anything private must not be in it. What you share here is public at once, and copies may stay even if it is removed later.
+Teams are shared as text, so that everybody can read them here. We don't take zip files.
 
-**Then hand it in:** [Share a team](https://github.com/everybodyai/jinson-teams/issues/new?template=share-a-team.yml) is a short form
-where you drop the file. You need a free GitHub account.
-
-If you know your way around GitHub, you can open a pull request instead. It adds a folder of its own under `submissions/`:
-
-```
-submissions/garden-team/
-  garden-team.jinson.zip
-  about.md                 what the team does, what it needs, and who made it
-```
+1. Export it from Jinson: **Experts**, then **Export or import**. Tick the team, and leave the history out.
+2. Make a folder of text from it: `python3 team.py unpack <file>.jinson.zip submissions/<your-team>`
+3. Read it through: your name, your folders, keys and anything private must not be in it. What you share here is public at
+   once, and copies may stay even if it is removed later.
+4. Say in its `README.md` what the team does, what it needs, and who made it, if you want to be named.
+5. Hand it in, with a free GitHub account, in one of two ways:
+   - **A pull request** that adds the folder. Without git: open [submissions](submissions), choose **Add file**, **Upload
+     files**, and drag your folder there. GitHub makes the pull request for you.
+   - **[The form](https://github.com/everybodyai/jinson-teams/issues/new?template=share-a-team.yml)**, if the folder is in a
+     public repository of your own already: give us the link.
 
 **What happens then.** We look at it, and may ask you something there. If we accept it, we move it to `teams/`
 and add it to this page and to [Jinson's site](https://jinson.everybodyai.dev/#teams) by hand, so it takes a while. We don't

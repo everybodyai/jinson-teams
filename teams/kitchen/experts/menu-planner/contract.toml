@@ -1,0 +1,32 @@
+[workflow]
+initial = "listening"
+
+[[workflow.state]]
+name = "listening"
+description = "what is wanted is found out"
+next = ["planning", "passing"]
+minutes = 60
+forceable = false
+report_on_enter = false
+notify_user = false
+final = false
+
+[[workflow.state]]
+name = "planning"
+description = "a suggestion is made and changed until the user agrees"
+next = ["passing", "listening"]
+minutes = 90
+forceable = false
+report_on_enter = false
+notify_user = false
+final = false
+
+[[workflow.state]]
+name = "passing"
+description = "recipes, shopping or cooking are with the others"
+next = ["planning"]
+minutes = 420
+forceable = false
+report_on_enter = false
+notify_user = false
+final = true

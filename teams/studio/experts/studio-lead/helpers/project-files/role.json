@@ -1,0 +1,14 @@
+{
+  "projects": "{{THEIR_HOME}}/Documents/Jinson teams/projects",
+  "new": true,
+  "folders": [
+    "src/core",
+    "src/data/example",
+    "src/ui",
+    "tests",
+    "mockups"
+  ],
+  "write": [
+    "PLAN.md"
+  ]
+}

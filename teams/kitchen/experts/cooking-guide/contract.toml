@@ -1,0 +1,32 @@
+[workflow]
+initial = "preparing"
+
+[[workflow.state]]
+name = "preparing"
+description = "the script is gone through, and what is needed is got ready"
+next = ["cooking"]
+minutes = 120
+forceable = false
+report_on_enter = false
+notify_user = false
+final = false
+
+[[workflow.state]]
+name = "cooking"
+description = "step by step, with timers, tasting and changes"
+next = ["finishing", "preparing"]
+minutes = 300
+forceable = false
+report_on_enter = false
+notify_user = false
+final = false
+
+[[workflow.state]]
+name = "finishing"
+description = "how it was is asked and written down"
+next = ["cooking"]
+minutes = 45
+forceable = false
+report_on_enter = false
+notify_user = false
+final = true

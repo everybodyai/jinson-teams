@@ -1,0 +1,17 @@
+format = 1
+name = "Recipe finder"
+made = "2026-12-29"
+notes = false
+skills = false
+tasks = false
+home = true
+
+[permissions]
+look = false
+control = false
+network = false
+web = true
+folders = ["~/Documents/Jinson teams/kitchen"]
+servers = ["browser/search", "browser/open_url", "browser/read_page", "browser/extract_data", "browser/click", "browser/press_key"]
+everyday = ["open"]
+colleagues = true

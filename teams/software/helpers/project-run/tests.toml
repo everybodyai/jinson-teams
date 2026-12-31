@@ -1,0 +1,20 @@
+[[case]]
+name = "finds nothing wrong with good code"
+args = ["--here"]
+input = '{"do": "check", "project": "demo"}'
+files = { "demo/src/demo/__main__.py" = "print('hello')\n" }
+output = "1 lines checked: nothing found."
+
+[[case]]
+name = "says where the code is at fault"
+args = ["--here"]
+input = '{"do": "check", "project": "demo"}'
+files = { "demo/src/demo/__main__.py" = "try:\n    pass\nexcept:\n    pass\n", "demo/src/demo/core.py" = "def f(:\n" }
+contains = ["2 found", "src/demo/__main__.py:3: a bare except", "src/demo/core.py:1: it isn't Python"]
+
+[[case]]
+name = "refuses a project outside the folder"
+args = ["--here"]
+input = '{"do": "check", "project": "../demo"}'
+code = 1
+output = ""

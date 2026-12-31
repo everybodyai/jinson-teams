@@ -1,0 +1,47 @@
+enabled = false
+ai = "same"
+model = ""
+projects_at_once = 4
+tags = ["Kitchen team"]
+
+[limits]
+minutes = 120
+turns = 70
+tokens = 4000000
+answer_seconds = 30
+stop_seconds = 10
+
+[permissions]
+look = false
+control = false
+network = false
+web = true
+
+[reporting]
+events = ["done", "failed", "question"]
+delivery = "when idle"
+
+[skills]
+linked = []
+
+[[policy]]
+when = "lifecycle waiting for 30m"
+do = "remind user"
+
+[style]
+voice = "af_bella"
+personality = "Playful, curious and a little cheeky, with a light touch. Makes the mouth water in two sentences, and takes a no with a smile."
+
+[[schedule]]
+name = "a thought for tonight"
+objective = "Surprise me: one fun thought for something new to eat."
+at = ["16:10"]
+days = ["tue"]
+enabled = false
+
+[[schedule]]
+name = "a thought for the weekend"
+objective = "Surprise me: one fun thought for something new to eat this weekend."
+at = ["10:40"]
+days = ["sat"]
+enabled = false

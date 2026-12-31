@@ -1,0 +1,36 @@
+[[case]]
+name = "reads a file"
+args = ["--here"]
+input = '{"do": "read", "project": "demo", "path": "SPEC.md"}'
+files = { "demo/SPEC.md" = "Counts words.\n" }
+output = "Counts words."
+
+[[case]]
+name = "lists the files"
+args = ["--here"]
+input = '{"do": "list", "project": "demo"}'
+files = { "demo/src/demo/core.py" = "x = 1\n" }
+output = "src/demo/core.py  6 bytes"
+
+[[case]]
+name = "never leaves the project"
+args = ["--here"]
+input = '{"do": "read", "project": "demo", "path": "../other/secret.txt"}'
+files = { "demo/SPEC.md" = "x\n", "other/secret.txt" = "secret\n" }
+code = 1
+output = ""
+
+[[case]]
+name = "refuses to write what isn't its own"
+args = ["--here"]
+input = '{"do": "write", "project": "demo", "path": "nobody/owns/this", "text": "x"}'
+files = { "demo/SPEC.md" = "x\n" }
+code = 1
+output = ""
+
+[[case]]
+name = "says what is wrong with the input"
+args = ["--here"]
+input = 'word-count'
+code = 1
+output = ""

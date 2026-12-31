@@ -1,0 +1,9 @@
+name = "project-files"
+version = 3
+entry = "project_files.py"
+interpreter = "python3"
+inputs = ["JSON: do (projects, new, list, read, write, replace, remove), project, path, text, old, new"]
+outputs = ["what was found, read or written"]
+requires = ["folder:~/Documents/Jinson teams"]
+minutes = 1
+author = "user"

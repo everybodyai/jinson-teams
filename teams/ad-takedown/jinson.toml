@@ -1,0 +1,68 @@
+format = 1
+made = "2026-12-29"
+history = false
+
+[[item]]
+kind = "expert"
+id = "ad-analyst"
+name = "Ad analyst"
+about = "Sorts the firms that have your data, and says whom to write to first, and why."
+
+[[item]]
+kind = "expert"
+id = "address-checker"
+name = "Address checker"
+about = "Looks for the same addresses again, without seeing what the first one found. Only what both have goes onto a mail."
+
+[[item]]
+kind = "expert"
+id = "address-finder"
+name = "Address finder"
+about = "Finds out whom to write to at each firm, on the firm's own pages."
+
+[[item]]
+kind = "expert"
+id = "case-handler"
+name = "Case handler"
+about = "Reads what the firms answer, says what it means, and what comes next: an answer, a reminder, a complaint."
+
+[[item]]
+kind = "expert"
+id = "data-collector"
+name = "Data collector"
+about = "Says how you get your data from each service, and takes the parts about advertising in. Leaves the rest shut."
+
+[[item]]
+kind = "expert"
+id = "letter-writer"
+name = "Letter writer"
+about = "Writes the mails to the firms, in your language or theirs."
+
+[[item]]
+kind = "expert"
+id = "opt-out-guide"
+name = "Opt-out guide"
+about = "Says what you can switch off, where, so that many advertisers lose your data at once."
+
+[[item]]
+kind = "expert"
+id = "takedown-lead"
+name = "Takedown lead"
+about = "Finds out which advertisers have your data, and gets you a report with what to switch off, mails ready to send, and whom each one goes to. Leads the team."
+
+[[note]]
+group = "Ad takedown team"
+made = true
+text = """
+- What the team needs, each part, and what to do without it. Whoever finds something missing looks with `setup` first: most often it is there and only has to be allowed.
+- The folder `~/Documents/Jinson teams/ad-takedown`: in `exports` lies what the user puts there; `report` has the book and `takedown.html`, the page. The user allows the folder once, under Files. Only the helper reads the exports and writes there: don't open an export with a file tool, it has much in it that is nobody's business.
+- **The browser**, which comes with Jinson and is switched on under **Extensions**: for the Address finder, the Address checker, the Opt-out guide and the Case handler. Without it no address is looked up: mails go out only to firms whose address the book has already, and the page says so for the others. Ask the user to switch it on, once.
+- The helper `takedown-book` needs only Python 3 (Jinson finds it, whatever it is called on this computer: `python3`, `python` or `py`). Each of us has a copy with what it may do in `role.json`, and the user approves each. If it is missing for one of us, take it over from another with `helper_propose`, with a `role.json` of your own; never give yourself more than you had.
+- What is kept: an address goes onto a mail only if two found it, each alone, or if it is on the list that came with the book, which was read on the firms' own pages. Nobody works around that.
+- Nobody here sends a mail, fills in a form, or signs in anywhere. The user does.
+- The user's name and email address are written by them on the page, and stay in their browser. None of us needs them.
+"""
+
+[[group]]
+name = "Ad takedown team"
+about = "For getting rid of advertisers: which firms have your data for ads, what they did to get it, what to switch off, and mails ready to send that ask them to stop and to delete it, each with the address it goes to. You say “begin”, it asks for what it needs, and makes a report. Later it keeps count of who answered."

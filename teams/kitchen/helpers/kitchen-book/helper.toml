@@ -1,0 +1,9 @@
+name = "kitchen-book"
+version = 1
+entry = "kitchen_book.py"
+interpreter = "python3"
+inputs = ["JSON: do (help, look, need, wish, plan, idea, recipe, stock, utensils, shop, cook, story, eat, page), and what each needs"]
+outputs = ["what the book has, or what was written in it"]
+requires = ["folder:~/Documents/Jinson teams/kitchen"]
+minutes = 1
+author = "user"

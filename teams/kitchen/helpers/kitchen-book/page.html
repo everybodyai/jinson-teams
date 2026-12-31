@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src file: data:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our kitchen</title>
+<style>
+:root { color-scheme: light; --page: #f3f5f0; --card: #ffffff; --ink: #1c231e; --soft: #5c665e; --line: #dde3da;
+  --leaf: #1f6b45; --leaf-soft: #e0efe5; --sun: #8a5200; --sun-soft: #fdeccd; --warn: #9a3412; --warn-soft: #fbe6dc; --bar: #257de0; --sky-soft: #e2edfb; }
+@media (prefers-color-scheme: dark) { :root { color-scheme: dark; --page: #131714; --card: #1c211d; --ink: #e8ede7;
+  --soft: #9da89f; --line: #313932; --leaf: #86cfa4; --leaf-soft: #1f3a2b; --sun: #f0bd66; --sun-soft: #3e2f12; --warn: #f3a37e; --warn-soft: #43261a; --bar: #338ced; --sky-soft: #1c2f45; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; overflow-wrap: break-word; }
+.wide { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+header.wide { padding-top: 26px; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; justify-content: space-between; }
+h1 { font-size: 22px; line-height: 1.2; margin: 0; letter-spacing: -.01em; }
+h2 { font-size: 20px; line-height: 1.3; margin: 32px 0 12px; letter-spacing: -.01em; }
+main > h2:first-child { margin-top: 4px; }
+h3 { font-size: 16px; line-height: 1.35; margin: 0; }
+p { margin: 4px 0; }
+.soft { color: var(--soft); font-size: 14px; }
+nav { position: sticky; top: 0; z-index: 1; background: var(--page); border-bottom: 1px solid var(--line); margin-top: 12px; }
+nav .wide { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; padding-top: 8px; padding-bottom: 8px; }
+button { font: inherit; border: 0; background: none; color: var(--soft); padding: 8px 12px; border-radius: 8px; cursor: pointer; }
+button:hover { color: var(--ink); }
+nav button[aria-current] { background: var(--leaf-soft); color: var(--leaf); font-weight: 600; }
+input { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; margin-left: auto; width: 200px; }
+:focus-visible { outline: 2px solid var(--leaf); outline-offset: 2px; }
+main.wide { padding-top: 24px; padding-bottom: 60px; min-height: 60vh; }
+.cards { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); align-items: start; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-bottom: 14px; overflow-wrap: anywhere; }
+.cards .card { margin: 0; }
+.card img { width: 100%; max-height: 320px; object-fit: cover; border-radius: 8px; margin-top: 10px; }
+.row { display: flex; gap: 12px; justify-content: space-between; align-items: baseline; }
+.tag { display: inline-block; border-radius: 6px; padding: 1px 8px; font-size: 13px; background: var(--leaf-soft); color: var(--leaf); white-space: nowrap; }
+.tag.warn { background: var(--warn-soft); color: var(--warn); }
+.tag.sun { background: var(--sun-soft); color: var(--sun); }
+a { color: var(--leaf); }
+summary { cursor: pointer; color: var(--leaf); margin-top: 8px; width: fit-content; }
+ol, ul { margin: 8px 0; padding-left: 22px; }
+li { margin: 4px 0; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 9px 10px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { color: var(--soft); font-weight: 500; font-size: 14px; }
+.bar { position: relative; height: 12px; min-width: 120px; margin-top: 6px; }
+.bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--bar); border-radius: 0 4px 4px 0; }
+.bar b { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--ink); }
+.empty { color: var(--soft); padding: 24px 0; }
+
+/* the plan */
+.lead { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+.lead h2 { font-size: 32px; line-height: 1.15; margin: 0; letter-spacing: -.02em; }
+.idea { font-size: 18px; max-width: 65ch; margin: 10px 0 0; }
+.ask { background: var(--sun-soft); color: var(--sun); border-radius: 10px; padding: 10px 14px; margin: 14px 0 0; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 22px; }
+.facts button { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; text-align: left; color: var(--soft); font-size: 14px; }
+.facts button:hover { border-color: var(--leaf); }
+.facts b { display: block; color: var(--ink); font-size: 20px; line-height: 1.25; }
+.plan { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 24px; align-items: start; }
+.plan h2 { margin-top: 0; }
+.day { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 16px; padding: 18px 20px; }
+.day .date { text-align: center; color: var(--soft); font-size: 14px; line-height: 1.3; }
+.day .date b { display: block; font-size: 28px; line-height: 1.1; color: var(--ink); font-weight: 650; }
+.day.now { border-color: var(--leaf); box-shadow: inset 4px 0 0 var(--leaf); }
+.day.now .date, .day.now .date b { color: var(--leaf); }
+.day.free { background: none; border-style: dashed; padding-top: 10px; padding-bottom: 10px; align-items: center; }
+.day.free .date b { font-size: 20px; }
+.dish + .dish { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 16px; }
+.dish .top { display: flex; gap: 14px; }
+.dish .top > div { flex: 1; min-width: 0; }
+.dish h3 { font-size: 20px; letter-spacing: -.01em; }
+.dish .top img { width: 96px; height: 72px; margin: 0; flex: none; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.acts { display: flex; flex-wrap: wrap; gap: 0 20px; align-items: baseline; }
+.acts p { margin: 0; }
+.acts details[open] { flex: 1 0 100%; }
+.says { margin: 8px 0 0; padding: 0; list-style: none; font-size: 15px; }
+.says:first-child { margin: 0; }
+.says b { font-weight: 600; }
+aside .card h3 { margin-bottom: 6px; }
+aside ul { list-style: none; padding: 0; margin: 0; }
+aside li { padding: 6px 0; margin: 0; border-bottom: 1px solid var(--line); }
+aside li:last-child { border: 0; }
+aside button, .all { color: var(--leaf); padding: 6px 0; }
+.kcal { margin: 10px 0; }
+.kcal .bar { margin-top: 2px; }
+.team { grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); }
+
+/* the calendar */
+.bar2 { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-bottom: 14px; }
+.bar2 h2 { margin: 0; flex: 1 1 200px; font-size: 24px; }
+.switch { display: flex; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
+.switch button { padding: 5px 12px; border-radius: 7px; }
+.switch button[aria-pressed="true"] { background: var(--leaf-soft); color: var(--leaf); font-weight: 600; }
+.step button { background: var(--card); border: 1px solid var(--line); padding: 5px 12px; }
+.step { display: flex; gap: 4px; }
+.scroll { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.hours { display: grid; position: relative; }
+.hours .head { padding: 8px 4px; text-align: center; border-bottom: 1px solid var(--line); border-left: 1px solid var(--line); min-width: 0; color: var(--soft); font-size: 14px; }
+.hours .head .date { padding: 0 6px; color: inherit; }
+.hours .head .date b { display: block; font-size: 20px; line-height: 1.2; color: var(--ink); }
+.hours .head.now, .hours .head.now .date b { color: var(--leaf); }
+.hours .axis, .hours .corner { border-bottom: 1px solid var(--line); }
+.hours .axis, .hours .corner { position: sticky; left: 0; z-index: 2; background: var(--card); }
+.hours .axis { border-bottom: 0; }
+.hours .axis span { position: absolute; right: 8px; transform: translateY(-50%); font-size: 12px; color: var(--soft); font-variant-numeric: tabular-nums; }
+.hours .col { position: relative; border-left: 1px solid var(--line); background-image: linear-gradient(to bottom, var(--line) 1px, transparent 1px); background-size: 100% var(--hour); min-width: 0; }
+.hours .col.now { background-color: color-mix(in srgb, var(--leaf-soft) 35%, transparent); }
+.hours .clock { position: absolute; left: 0; right: 0; height: 2px; background: var(--warn); z-index: 1; }
+.ev { display: block; width: 100%; text-align: left; font-size: 13px; line-height: 1.3; padding: 3px 7px; border-radius: 6px; margin: 2px 0 0; overflow: hidden;
+  background: var(--leaf-soft); color: var(--ink); border-left: 3px solid var(--leaf); }
+.ev:hover { filter: brightness(.97); }
+.ev b { font-weight: 600; }
+.ev span { color: var(--soft); }
+.ev.maybe { background: var(--sun-soft); border-left: 3px dashed var(--sun); }
+.ev.done { background: var(--page); border-left-color: var(--soft); }
+.ev.do { background: var(--sky-soft); border-left-color: var(--bar); }
+.ev.use { background: var(--warn-soft); border-left-color: var(--warn); }
+.col .ev { position: absolute; margin: 0; padding: 3px 6px; }
+.month { display: grid; grid-template-columns: repeat(7, minmax(88px, 1fr)); }
+.month > div { border-left: 1px solid var(--line); border-top: 1px solid var(--line); padding: 5px; min-height: 104px; min-width: 0; }
+.month > .name { min-height: 0; border-top: 0; text-align: center; color: var(--soft); font-size: 14px; }
+.month > div:nth-child(7n + 1) { border-left: 0; }
+.month .other { background: var(--page); }
+.month .num { padding: 0 7px; font-size: 14px; border-radius: 99px; }
+.month .num.now { background: var(--leaf); color: var(--card); font-weight: 600; }
+.month .ev { white-space: nowrap; text-overflow: ellipsis; font-size: 12px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 12px 0 0; font-size: 13px; color: var(--soft); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; background: var(--leaf); }
+.line { list-style: none; margin: 0 0 22px; padding: 0; }
+.line li { display: grid; grid-template-columns: 52px 18px minmax(0, 1fr); gap: 8px; margin: 0; }
+.line time { color: var(--soft); text-align: right; font-variant-numeric: tabular-nums; }
+.line .dot { position: relative; }
+.line .dot::before { content: ""; position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: var(--line); }
+.line .dot::after { content: ""; position: absolute; left: 3px; top: 7px; width: 12px; height: 12px; border-radius: 99px; background: var(--leaf); border: 2px solid var(--page); }
+.line .maybe .dot::after { background: var(--sun); } .line .do .dot::after { background: var(--bar); }
+.line .use .dot::after { background: var(--warn); } .line .done .dot::after { background: var(--soft); }
+.line li > div:last-child { padding-bottom: 14px; }
+@media (max-width: 860px) { .plan { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { input { width: 100%; margin: 4px 0 0; } .lead h2 { font-size: 26px; } .idea { font-size: 16px; }
+  .day { grid-template-columns: 44px minmax(0, 1fr); gap: 12px; padding: 14px; } .day .date b { font-size: 24px; } nav button { padding: 8px 9px; }
+  .facts button { flex: 1 1 40%; } .dish .top img { width: 72px; height: 60px; } }
+@media print { nav, .ask, .facts, header button, summary, aside button { display: none; } body { background: #fff; } .card { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header class="wide"><h1>Our kitchen</h1><p class="soft" id="when"></p></header>
+<nav><div class="wide" id="nav"></div></nav>
+<main class="wide" id="main"></main>
+<script>
+const K = /*KITCHEN*/null || { wishes: {}, recipes: [], ideas: [], plan: [], need: [], notes: [], times: {}, cooked: [], shopping: [], stock: [], days: [] };
+
+// all text goes in as text, whatever is written in it
+function el(name, more, ...inside) {
+  const e = document.createElement(name);
+  for (const [k, v] of Object.entries(more || {})) if (v !== null && v !== undefined && v !== false) e.setAttribute(k, v);
+  e.append(...inside.flat().filter(x => x !== null && x !== undefined && x !== false && x !== ""));
+  return e;
+}
+const pad = n => String(n).padStart(2, "0");
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const today = iso(new Date());
+const plus = n => { const d = new Date(); d.setDate(d.getDate() + n); return iso(d); };
+const dayName = d => d === today ? "Today" : d === plus(1) ? "Tomorrow" : d === plus(-1) ? "Yesterday" :
+  new Date(d + "T12:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: d.slice(0, 4) === today.slice(0, 4) ? undefined : "numeric" });
+const inText = d => dayName(d).replace(/^(Today|Tomorrow|Yesterday)$/, w => w.toLowerCase());
+const said = (n, unit) => {
+  if (n === null || n === undefined) return "";
+  if ((unit === "kg" || unit === "l") && n < 1) { n *= 1000; unit = unit === "kg" ? "g" : "ml"; }
+  if ((unit === "g" || unit === "ml") && n >= 1000) { n /= 1000; unit = unit === "g" ? "kg" : "l"; }
+  return `${Number(n.toFixed(n < 10 ? 2 : 0))} ${unit || ""}`.trim();
+};
+const named = x => `${said(x.amount, x.unit)} ${x.item}`.trim();
+const same = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
+const recipeOf = dish => K.recipes.find(r => same(r.name, dish));
+const timesCooked = r => K.cooked.filter(c => c.recipe === r.id);
+const link = (to, text) => /^https?:\/\//.test(to || "") ? el("a", { href: to, target: "_blank", rel: "noopener noreferrer" }, text) : null;
+const moment = (video, s) => {
+  if (s === undefined || !video) return null;
+  const text = `${Math.floor(s / 60)}:${pad(Math.floor(s % 60))}`;
+  try {
+    const u = new URL(video);
+    if (/(^|\.)(youtube\.com|youtu\.be)$/.test(u.hostname)) { u.searchParams.set("t", Math.floor(s) + "s"); return link(u.href, text); }
+  } catch { return null; }
+  return text;
+};
+const stars = n => n ? el("span", { class: "tag", title: `${n} of 5` }, `${n} / 5`) : null;
+const none = text => el("p", { class: "empty" }, text);
+const runsOut = s => !s.expires ? null : s.expires < today ? el("span", { class: "tag warn" }, `was good until ${inText(s.expires)}`) :
+  s.expires <= plus(3) ? el("span", { class: "tag warn" }, `use by ${inText(s.expires)}`) : el("span", { class: "soft" }, dayName(s.expires));
+
+let words = "";
+const has = (...texts) => !words || texts.filter(Boolean).join(" ").toLowerCase().includes(words);
+
+const links = r => r.video || r.source ? el("p", {}, link(r.video, "Video"), r.video && r.source ? " · " : "", link(r.source, "Where it is from")) : null;
+
+// the recipe, with the amounts for so many
+function how(r, people) {
+  const amount = i => named({ ...i, amount: i.amount === null ? null : i.amount * people / r.serves });
+  return el("details", {}, el("summary", {}, people === r.serves ? "Recipe" : `Recipe for ${people}`),
+    el("ul", {}, r.ingredients.map(i => el("li", {}, amount(i), i.note && `, ${i.note}`, i.instead && el("span", { class: "soft" }, ` (or ${i.instead})`)))),
+    r.utensils.length ? el("p", { class: "soft" }, `Needs: ${r.utensils.join(", ")}`) : null,
+    el("ol", {}, r.steps.map(s => el("li", {}, s.text, s.minutes && el("span", { class: "soft" }, ` ${s.minutes} min`), " ", moment(r.video, s.at)))),
+    r.notes && el("p", {}, r.notes));
+}
+
+function recipeCard(r) {
+  const n = timesCooked(r);
+  return el("article", { class: "card" },
+    el("div", { class: "row" }, el("h3", {}, r.name), r.minutes && el("span", { class: "soft" }, `${r.minutes} min`)),
+    el("p", { class: "soft" }, [r.cuisine, `for ${r.serves}`, K.diet && r.kcal !== null && `${Math.round(r.kcal)} kcal each`,
+      n.length ? `cooked ${n.length} ${n.length === 1 ? "time" : "times"}, last ${inText(n[0].day)}` : "not cooked yet"].filter(Boolean).join(" · ")),
+    el("div", { class: "acts" }, how(r, r.serves), links(r)));
+}
+
+// ---- the plan
+const count = (n, one, more) => `${n} ${n === 1 ? one : more || one + "s"}`;
+const coming = K.plan.filter(p => p.day >= today);
+const lacks = K.need.filter(n => !K.keeps_stock || n.state === "missing");
+const doubtful = K.keeps_stock ? K.need.filter(n => n.state === "unsure") : [];
+const one = t => t.toLowerCase().replace(/e?s$/, "");
+const not = lacks.filter(n => !K.shopping.some(s => one(s.item) === one(n.item)));
+const toGet = n => named({ item: n.item, amount: n.short, unit: n.unit });
+const soon = () => K.stock.filter(s => s.expires && s.expires <= plus(3)).sort((a, b) => a.expires.localeCompare(b.expires));
+const go = (to, ...inside) => { const b = el("button", { type: "button" }, ...inside); b.addEventListener("click", () => { open(to); scrollTo(0, 0); }); return b; };
+const says = notes => notes.length ? el("ul", { class: "says" }, notes.map(n => el("li", {}, el("b", {}, `${n.who}${n.at ? `, ${n.at}` : ""}: `), n.text))) : null;
+
+function plannedDish(p) {
+  const r = recipeOf(p.dish), before = r ? timesCooked(r) : K.cooked.filter(c => same(c.dish, p.dish));
+  const photo = (before.find(c => c.photo) || {}).photo, rated = (before.find(c => c.rating) || {}).rating;
+  const idea = K.ideas.find(i => same(i.dish, p.dish)), people = p.people || (r && r.serves);
+  const get = r && K.keeps_stock ? lacks.filter(n => n.for.includes(r.name)) : [];
+  return el("div", { class: "dish" },
+    el("div", { class: "top" }, el("div", {},
+      el("p", { class: "soft" }, [`${p.meal[0].toUpperCase() + p.meal.slice(1)} at ${p.at || K.times[p.meal]}`, people && `for ${people}`, r && r.minutes && `${r.minutes} min`, r && r.cuisine,
+        K.diet && r && r.kcal !== null && `${Math.round(r.kcal)} kcal each`].filter(Boolean).join(" · ")),
+      el("h3", {}, p.dish),
+      p.why && el("p", {}, p.why),
+      el("div", { class: "tags" }, p.state && coming.some(o => !o.state) ? el("span", { class: "tag sun" }, "suggested") : null, r ? null : el("span", { class: "tag warn" }, "no recipe yet"),
+        before.length ? null : el("span", { class: "tag" }, idea ? "new, from the Food scout" : "new"), rated ? el("span", { class: "tag" }, `you gave it ${rated} of 5`) : null)),
+      photo && el("img", { src: "photos/" + encodeURIComponent(photo), alt: `${p.dish}, as you made it`, loading: "lazy" })),
+    get.length ? el("p", { class: "soft" }, `To get: ${get.map(toGet).join(", ")}`) : null,
+    r ? el("div", { class: "acts" }, how(r, people), links(r)) : null);
+}
+
+function planDay(d) {
+  const rows = coming.filter(p => p.day === d && has(p.dish, p.why)), when = new Date(d + "T12:00");
+  const notes = K.notes.filter(n => n.day === d);
+  if (words && !rows.length) return null;
+  return el("section", { class: `card day${d === today ? " now" : ""}${rows.length || notes.length ? "" : " free"}`, "aria-label": dayName(d) },
+    el("div", { class: "date" }, d === today ? "Today" : when.toLocaleDateString("en-GB", { weekday: "short" }), el("b", {}, String(when.getDate())),
+      when.toLocaleDateString("en-GB", { month: "short" })),
+    el("div", {}, rows.length ? rows.map(plannedDish) : notes.length ? null : el("p", { class: "soft" }, "Nothing planned"), says(notes)));
+}
+
+// one line of each, also of those that had nothing to say about this plan
+function team() {
+  const missing = new Set(coming.filter(p => !recipeOf(p.dish)).map(p => p.dish.toLowerCase())).size, ideas = K.ideas.filter(i => !i.said && !coming.some(p => same(p.dish, i.dish))), last = K.cooked[0];
+  const usual = {
+    "Menu planner": coming.length ? `${count(new Set(coming.map(p => p.day)).size, "day")} planned.` : "Nothing is planned yet.",
+    "Food scout": ideas.length ? `Suggests ${ideas[0].dish}: ${ideas[0].why}` : "Ask for a surprise when you want something new.",
+    "Recipe finder": !coming.length ? `${count(K.recipes.length, "recipe")} in the book.` : missing ? `${count(missing, "dish", "dishes")} still ${missing === 1 ? "needs" : "need"} a recipe.` : "There is a recipe for all that is planned.",
+    "Stock keeper": !K.keeps_stock ? "Keeps no list of what is there. Say so if you want one." : soon().length ? `To use up: ${soon().map(s => s.item).join(", ")}.` : "Nothing has to be used up in the next days.",
+    "Shopper": K.shopping.length ? `${count(K.shopping.length, "thing")} on the list.` : "The shopping list is empty.",
+    "Dietitian": !K.diet ? "Off. Say so if the menu is to be looked at." : "Looks at the menu when it is planned.",
+    "Cooking guide": K.cooking ? `At the stove with you: ${K.cooking.dish}.` : coming.length ? `Ready when you are, for ${coming[0].dish}.` : "Ready when you are.",
+    "Journalist": last ? `Last in the diary: ${last.dish}${last.day === today ? ", today" : `, ${inText(last.day)}`}.` : "The diary begins with the first dish.",
+    "Page developer": "Tell me what you'd like to see here, or see otherwise.",
+  };
+  return el("div", { class: "cards team" }, Object.entries(usual).map(([who, line]) => {
+    const own = K.notes.filter(n => n.who === who && who !== "Menu planner" && !n.day).map(n => n.text);
+    return el("div", { class: "card" }, el("h3", {}, who), el("p", {}, own[0] || line));
+  }));
+}
+
+function shoppingCard() {
+  const listed = K.shopping.map(s => [named(s), s.why]);
+  const some = (rows, most) => [el("ul", {}, rows.slice(0, most).map(([what, why]) => el("li", {}, what, why && el("span", { class: "soft" }, ` – ${why}`)))),
+    rows.length > most ? el("p", { class: "soft" }, `and ${rows.length - most} more`) : null];
+  return [
+    listed.length ? el("section", { class: "card" }, el("h3", {}, "Shopping list"), some(listed, 12), go("Shopping", "The whole list")) : null,
+    not.length ? el("section", { class: "card" }, el("h3", {}, K.keeps_stock ? "Missing, and not on the list" : "What goes into it"),
+      some(not.map(n => [toGet(n), n.for.join(", ")]), 12), K.keeps_stock ? null : el("p", { class: "soft" }, "No list is kept of what is there, so look what you have.")) : null,
+    doubtful.length ? el("section", { class: "card" }, el("h3", {}, "Look whether it is enough"), el("ul", {}, doubtful.map(n => el("li", {}, n.line)))) : null];
+}
+
+function dietCard() {
+  if (!K.diet) return null;
+  const goal = parseFloat(K.wishes.kcal) || 0, sums = new Map();
+  for (const p of coming) { const r = recipeOf(p.dish); if (r && r.kcal !== null) sums.set(p.day, (sums.get(p.day) || 0) + r.kcal); }
+  if (!sums.size) return null;
+  const most = Math.max(...sums.values());
+  return el("section", { class: "card" }, el("h3", {}, "Planned kcal, for one"), [...sums].map(([d, kcal]) => {
+    const bar = el("div", { class: "bar" }, el("i", {}));
+    bar.firstChild.style.width = `${100 * kcal / most}%`;
+    return el("div", { class: "kcal" }, el("div", { class: "row soft" }, el("span", {}, dayName(d).split(",")[0].replace(/ \d.*$/, "")), el("span", {}, String(Math.round(kcal)))), bar);
+  }), el("p", { class: "soft" }, `Only what is planned here${goal ? `, of about ${goal} a day` : ""}. Estimates.`));
+}
+
+// ---- the calendar
+const minutes = t => { const [h, m] = t.split(":"); return +h * 60 + +m; };
+const time = n => `${pad(Math.floor(n / 60))}:${pad(Math.round(n % 60))}`;
+const move = (d, n) => { const x = new Date(d + "T12:00"); x.setDate(x.getDate() + n); return iso(x); };
+const at12 = d => new Date(d + "T12:00");
+const written = (d, how) => at12(d).toLocaleDateString("en-GB", how);
+const VIEWS = ["Day", "Week", "Month", "Timeline"];
+let view = matchMedia("(max-width: 600px)").matches ? "Timeline" : "Week", cursor = today;
+
+// all that has to do with a day: what is cooked, was cooked, is to be done or used up
+function events(d) {
+  const out = [];
+  for (const p of K.plan.filter(p => p.day === d && (d >= today || !K.cooked.some(c => c.day === d && same(c.dish, p.dish))))) {
+    if (!has(p.dish, p.why)) continue;
+    const r = recipeOf(p.dish), to = minutes(p.at || K.times[p.meal] || "19:00"), takes = (r && r.minutes) || 45;
+    out.push({ kind: p.state ? "maybe" : "cook", from: Math.max(0, to - takes), to, title: p.dish, meal: p.meal, takes: r && r.minutes, people: p.people || (r && r.serves), why: p.why });
+  }
+  for (const c of K.cooked.filter(c => c.day === d && has(c.dish, c.story))) {
+    const begun = c.began ? minutes(c.began.slice(11, 16)) : null, ended = c.ended && c.ended.slice(0, 10) === c.began.slice(0, 10) ? minutes(c.ended.slice(11, 16)) : null;
+    out.push({ kind: "done", from: c.began.slice(0, 10) === d ? begun : null, to: Math.max(ended || 0, (begun || 0) + 30), title: c.dish, meal: c.meal, rated: c.rating });
+  }
+  for (const n of K.notes.filter(n => n.day === d && has(n.text))) out.push({ kind: "do", from: n.at ? minutes(n.at) : null, to: n.at ? minutes(n.at) + 30 : null, title: n.text, who: n.who });
+  for (const s of K.stock.filter(s => s.expires === d && has(s.item))) out.push({ kind: "use", from: null, title: `Use up: ${named(s)}` });
+  return out.sort((a, b) => (a.from ?? -1) - (b.from ?? -1));
+}
+
+function toView(v, d) { view = v; cursor = d; open("Calendar"); }
+function eventButton(e, d) {
+  const b = el("button", { type: "button", class: `ev ${e.kind}`, title: [e.title, e.from !== null && `${time(e.from)} to ${time(e.to)}`, e.who].filter(Boolean).join(", ") },
+    el("b", {}, e.title), e.from !== null && view !== "Month" ? el("span", {}, e.kind === "cook" || e.kind === "maybe" ? ` ${time(e.from)}, eat ${time(e.to)}` : ` ${time(e.from)}`) : null);
+  b.addEventListener("click", () => toView("Day", d));
+  return b;
+}
+
+function hours(days) {
+  const all = days.map(d => [d, events(d)]), timed = all.flatMap(([, list]) => list.filter(e => e.from !== null));
+  const first = timed.length ? Math.max(0, Math.min(16, ...timed.map(e => Math.floor(e.from / 60) - 1))) : 8, last = Math.max(21, ...timed.map(e => Math.ceil(e.to / 60)));
+  const px = days.length === 1 ? 60 : 46, high = (last - first) * px, y = n => (n - first * 60) / 60 * px, clock = new Date();
+  const heads = all.map(([d, list]) => {
+    const name = el("button", { type: "button", class: "date" }, written(d, { weekday: "short" }), el("b", {}, String(at12(d).getDate())));
+    name.addEventListener("click", () => toView("Day", d));
+    return el("div", { class: `head${d === today ? " now" : ""}` }, name, list.filter(e => e.from === null).map(e => eventButton(e, d)));
+  });
+  const axis = el("div", { class: "axis" }, [...Array(last - first).keys()].slice(1).map(h => { const s = el("span", {}, time((first + h) * 60)); s.style.top = `${h * px}px`; return s; }));
+  axis.style.height = `${high + 8}px`;
+  const cols = all.map(([d, list]) => {
+    const col = el("div", { class: `col${d === today ? " now" : ""}` }), lanes = [];
+    const put = list.filter(e => e.from !== null).map(e => {
+      // side by side where one begins before another has ended
+      const height = Math.max(y(e.to) - y(e.from), 38), top = y(e.from);
+      let lane = lanes.findIndex(end => end <= top);
+      if (lane < 0) lane = lanes.length;
+      lanes[lane] = top + height;
+      return [e, top, height, lane];
+    });
+    for (const [e, top, height, lane] of put) {
+      const b = eventButton(e, d);
+      Object.assign(b.style, { top: `${top}px`, height: `${height}px`, left: `calc(${100 * lane / lanes.length}% + 2px)`, width: `calc(${100 / lanes.length}% - 4px)` });
+      col.append(b);
+    }
+    const n = clock.getHours() * 60 + clock.getMinutes();
+    if (d === today && n > first * 60 && n < last * 60) { const line = el("div", { class: "clock", title: `It is ${time(n)}` }); line.style.top = `${y(n)}px`; col.append(line); }
+    return col;
+  });
+  const grid = el("div", { class: "hours" }, el("div", { class: "corner" }), heads, axis, cols);
+  grid.style.setProperty("--hour", `${px}px`);
+  grid.style.gridTemplateColumns = `56px repeat(${days.length}, minmax(${days.length === 1 ? 0 : 104}px, 1fr))`;
+  return el("div", { class: "scroll" }, grid);
+}
+
+function month(d) {
+  const first = d.slice(0, 8) + "01", from = move(first, -((at12(first).getDay() + 6) % 7)), cells = [];
+  for (let day = from; cells.length < 42 && (cells.length % 7 || cells.length < 28 || day.slice(0, 7) === d.slice(0, 7)); day = move(day, 1)) {
+    const list = events(day), here = day, n = el("button", { type: "button", class: `num${day === today ? " now" : ""}`, "aria-label": written(day, { weekday: "long", day: "numeric", month: "long" }) }, String(at12(day).getDate()));
+    n.addEventListener("click", () => toView("Day", here));
+    cells.push(el("div", { class: day.slice(0, 7) === d.slice(0, 7) ? "" : "other" }, n, list.slice(0, 3).map(e => eventButton(e, here)), list.length > 3 ? el("span", { class: "soft" }, `+ ${list.length - 3} more`) : null));
+  }
+  return el("div", { class: "scroll" }, el("div", { class: "month" }, [...Array(7).keys()].map(i => el("div", { class: "name" }, written(move(from, i), { weekday: "short" }))), cells));
+}
+
+// one thing after the other, as it comes
+function timeline(from) {
+  const days = [...Array(14).keys()].map(n => move(from, n)).map(d => [d, events(d)]).filter(([, list]) => list.length);
+  const line = (kind, when, ...what) => el("li", { class: kind }, el("time", {}, when), el("span", { class: "dot" }), el("div", {}, ...what));
+  return days.length ? days.map(([d, list]) => {
+    const rows = list.flatMap(e => e.kind === "cook" || e.kind === "maybe" ? [
+      [e.from, line(e.kind, time(e.from), el("b", {}, `Begin with ${e.title}`), el("div", { class: "soft" }, e.takes ? `It takes ${e.takes} minutes` : "There is no recipe yet, so the time is a guess"))],
+      [e.to, line(e.kind, time(e.to), `${e.title} on the table`, e.people && el("div", { class: "soft" }, `${e.meal}, for ${e.people}${e.kind === "maybe" ? ", suggested" : ""}`))]]
+      : [[e.from ?? -1, line(e.kind, e.from === null ? "" : time(e.from), e.kind === "done" ? `Cooked: ${e.title}` : e.title, e.who && el("div", { class: "soft" }, e.who), e.rated && el("div", { class: "soft" }, `you gave it ${e.rated} of 5`))]]);
+    return [el("h2", {}, dayName(d)), el("ul", { class: "line" }, rows.sort((a, b) => a[0] - b[0]).map(r => r[1]))];
+  }) : none("Nothing in these two weeks.");
+}
+
+function calendar() {
+  const monday = move(cursor, -((at12(cursor).getDay() + 6) % 7)), week = [...Array(7).keys()].map(n => move(monday, n));
+  const step = n => view === "Day" ? move(cursor, n) : view === "Month" ? iso(new Date(+cursor.slice(0, 4), +cursor.slice(5, 7) - 1 + n, 1, 12)) : move(cursor, n * (view === "Week" ? 7 : 14));
+  const title = view === "Day" ? dayName(cursor) : view === "Month" ? written(cursor, { month: "long", year: "numeric" }) :
+    view === "Week" ? `${written(week[0], { day: "numeric", month: "short" })} to ${written(week[6], { day: "numeric", month: "short", year: "numeric" })}` : cursor === today ? "What comes, one after the other" : `From ${dayName(cursor)}`;
+  const button = (text, label, does, more) => { const b = el("button", { type: "button", "aria-label": label, ...more }, text); b.addEventListener("click", does); return b; };
+  const past = K.cooked.filter(c => c.day === cursor);
+  return [
+    el("div", { class: "bar2" }, el("h2", {}, title),
+      el("div", { class: "step" }, button("\u2039", "Back", () => toView(view, step(-1))), button("Today", "Today", () => toView(view, today)), button("\u203a", "On", () => toView(view, step(1)))),
+      el("div", { class: "switch", role: "group", "aria-label": "Show" }, VIEWS.map(v => button(v, v, () => toView(v, cursor), { "aria-pressed": String(v === view) })))),
+    view === "Day" ? hours([cursor]) : view === "Week" ? hours(week) : view === "Month" ? month(cursor) : timeline(cursor),
+    el("div", { class: "legend" }, [["var(--leaf)", "planned"], ["var(--sun)", "suggested"], ["var(--bar)", "a word from the team"], ["var(--warn)", "to be used up"], ["var(--soft)", "cooked"]].map(([colour, text]) => {
+      const i = el("i", {}); i.style.background = colour; return el("span", {}, i, text); })),
+    view === "Day" ? [cursor >= today && coming.some(p => p.day === cursor) ? [el("h2", {}, "What is planned"), planDay(cursor)] : null, past.length ? [el("h2", {}, "What was cooked"), past.map(diaryCard)] : null] : null];
+}
+
+const pages = {
+  Plan() {
+    const lastDay = coming.reduce((a, p) => p.day > a ? p.day : a, plus(6)), days = [...Array(14).keys()].map(plus).filter(d => d <= lastDay);
+    if (!coming.length && !words) return [
+      el("div", { class: "lead" }, el("h2", {}, "Nothing is planned yet")),
+      el("p", { class: "idea" }, "Say \u201cplan my week\u201d to the Menu planner. The suggestion then stands here, day by day, with its recipes and what is to be bought."),
+      el("h2", {}, "The team"), team()];
+    const open_ = coming.filter(p => p.state), dishes = [...new Set(coming.map(p => p.dish.toLowerCase()))], ready = dishes.filter(recipeOf).length;
+    const first = coming[0] ? coming[0].day : today, whole = K.notes.find(n => n.who === "Menu planner" && !n.day);
+    const short = d => new Date(d + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "long" });
+    const last = coming.length ? coming[coming.length - 1].day : today;
+    const get = K.shopping.length + (K.keeps_stock ? not.length : 0);
+    return [
+      el("div", { class: "lead" }, el("h2", {}, first === last ? short(first) : `${short(first)} to ${short(last)}`),
+        open_.length ? el("span", { class: "tag sun" }, "A suggestion") : el("span", { class: "tag" }, "Agreed")),
+      whole && el("p", { class: "idea" }, whole.text),
+      open_.length ? el("p", { class: "ask" }, `Say what to change, such as \u201csomething else on ${new Date(open_[0].day + "T12:00").toLocaleDateString("en-GB", { weekday: "long" })}\u201d, or \u201cyes, like that\u201d.`) : null,
+      el("div", { class: "facts" },
+        go("Dishes", el("b", {}, `${ready} of ${dishes.length}`), "with a recipe"),
+        go("Shopping", el("b", {}, String(get)), "to buy"),
+        go("Calendar", el("b", {}, count(new Set(coming.map(p => p.day)).size, "day")), "in the calendar"),
+        K.keeps_stock ? go("Stock", el("b", {}, String(soon().length)), "to use up soon") : null,
+        go("Ideas", el("b", {}, String(K.ideas.length)), K.ideas.length === 1 ? "idea" : "ideas")),
+      el("div", { class: "plan" },
+        el("div", {}, days.map(planDay)),
+        el("aside", {}, soon().length ? el("section", { class: "card" }, el("h3", {}, "Use these first"), el("ul", {}, soon().map(s => el("li", { class: "row" }, named(s), runsOut(s))))) : null,
+          shoppingCard(), dietCard())),
+      el("h2", {}, "What the team says"), team()];
+  },
+  Calendar: calendar,
+  Today() {
+    const now = planDay(today), use = soon();
+    return [
+      K.cooking && el("section", { class: "card" }, el("h3", {}, `On the stove: ${K.cooking.dish}`), el("p", { class: "soft" }, `${count(K.cooking.step, "step")} done when this page was written`)),
+      coming.some(p => p.day === today) ? now : none("Nothing is planned for today."),
+      use.length ? [el("h2", {}, "Use these first"), el("div", { class: "card" }, use.map(s => el("div", { class: "row" }, el("p", {}, named(s)), runsOut(s))))] : null,
+      K.cooked.length ? [el("h2", {}, "Cooked last"), diaryCard(K.cooked[0])] : null];
+  },
+  Ideas() {
+    const found = K.ideas.filter(i => has(i.dish, i.cuisine, i.why));
+    return found.length ? el("div", { class: "cards" }, found.map(i => el("article", { class: "card" },
+      el("div", { class: "row" }, el("h3", {}, i.dish), i.said === "yes" ? el("span", { class: "tag" }, "wanted") : i.said === "later" ? el("span", { class: "soft" }, "later") : null),
+      el("p", {}, i.why), el("p", { class: "soft" }, [i.cuisine, `suggested ${inText(i.day)}`].filter(Boolean).join(" · ")),
+      el("p", {}, link(i.source, "Where it is from"))))) : none("Nothing new yet. Ask the Food scout to surprise you.");
+  },
+  Dishes() {
+    const found = K.recipes.filter(r => has(r.name, r.cuisine, r.notes, ...r.ingredients.map(i => i.item)));
+    return found.length ? el("div", { class: "cards" }, found.map(recipeCard)) : none("No recipes here yet.");
+  },
+  Diary() {
+    const found = K.cooked.filter(c => has(c.dish, c.story, c.changes, c.leftovers, ...c.made.tweaks, ...c.made.ingredients.map(i => i.item)));
+    const months = [...new Set(found.map(c => c.day.slice(0, 7)))];
+    return found.length ? months.map(m => [el("h2", {}, new Date(m + "-15T12:00").toLocaleDateString("en-GB", { month: "long", year: "numeric" })),
+      found.filter(c => c.day.startsWith(m)).map(diaryCard)]) : none("Nothing was cooked yet. What is cooked with the Cooking guide is kept here.");
+  },
+  Shopping() {
+    const found = K.shopping.filter(s => has(s.item, s.why));
+    const rows = list => el("div", { class: "card" }, el("table", {}, el("tbody", {}, list.map(([what, why]) => el("tr", {}, el("td", {}, what), el("td", { class: "soft" }, why))))));
+    const more = not.filter(n => has(n.item, ...n.for));
+    return [found.length ? rows(found.map(s => [named(s), s.why])) : none("Nothing is on the list."),
+      more.length ? [el("h2", {}, K.keeps_stock ? "Missing for the plan, and not on the list" : "What goes into the plan"), rows(more.map(n => [toGet(n), n.for.join(", ")]))] : null];
+  },
+  Stock() {
+    const found = K.stock.filter(s => has(s.item, s.place)).sort((a, b) => (a.expires || "9").localeCompare(b.expires || "9") || a.item.localeCompare(b.item));
+    return found.length ? el("div", { class: "card" }, el("table", {},
+      el("thead", {}, el("tr", {}, ["What", "Where", "Good until"].map(t => el("th", { scope: "col" }, t)))),
+      el("tbody", {}, found.map(s => el("tr", {}, el("td", {}, named(s)), el("td", { class: "soft" }, s.place), el("td", {}, runsOut(s))))))) : none("Nothing is written down as being there.");
+  },
+  Diet() {
+    const goal = parseFloat(K.wishes.kcal) || 0, most = Math.max(goal, ...K.days.map(d => d.kcal), 1) * 1.05;
+    return K.days.length ? [goal ? el("p", { class: "soft" }, `For one person. The line is the ${goal} kcal a day that you want.`) : el("p", { class: "soft" }, "For one person."),
+      el("div", { class: "card" }, el("table", {},
+        el("thead", {}, el("tr", {}, ["Day", "", "kcal", "Protein"].map(t => el("th", { scope: "col" }, t)))),
+        el("tbody", {}, [...K.days].reverse().map(d => {
+          const bar = el("div", { class: "bar", title: `${Math.round(d.kcal)} kcal` }, el("i", {}), goal ? el("b", {}) : null);
+          bar.firstChild.style.width = `${100 * d.kcal / most}%`;
+          if (goal) bar.lastChild.style.left = `${100 * goal / most}%`;
+          return el("tr", {}, el("td", {}, dayName(d.day), d.unknown.length ? el("div", { class: "soft" }, `not counted: ${d.unknown.join(", ")}`) : null), el("td", {}, bar),
+            el("td", {}, String(Math.round(d.kcal)), goal && d.kcal > goal ? el("div", { class: "soft" }, `${Math.round(d.kcal - goal)} over`) : null), el("td", {}, `${Math.round(d.protein)} g`));
+        })))),
+      el("p", { class: "soft" }, "Only what was cooked with the Cooking guide or told to the Dietitian is counted. The figures are estimates.")] : none("Nothing is counted yet.");
+  },
+};
+
+function diaryCard(c) {
+  return el("article", { class: "card" },
+    el("div", { class: "row" }, el("h3", {}, c.dish), stars(c.rating)),
+    el("p", { class: "soft" }, `${dayName(c.day)}, ${c.meal}, for ${c.people}`),
+    c.story && el("p", {}, c.story),
+    c.made.tweaks.length ? el("p", {}, `Our way: ${c.made.tweaks.join("; ")}`) : null,
+    c.changes && el("p", { class: "soft" }, `Done differently: ${c.changes}`),
+    c.leftovers && el("p", { class: "soft" }, `Left over: ${c.leftovers}`),
+    el("details", {}, el("summary", {}, "The recipe as we made it"),
+      el("ul", {}, c.made.ingredients.map(i => el("li", {}, named(i), i.note && `, ${i.note}`))),
+      el("ol", {}, c.made.steps.map(s => el("li", {}, s.text, s.minutes && el("span", { class: "soft" }, ` ${s.minutes} min`)))),
+      c.log && el("p", { class: "soft" }, c.log.split("\n").join(" · "))),
+    c.photo && el("img", { src: "photos/" + encodeURIComponent(c.photo), alt: c.dish, loading: "lazy" }));
+}
+
+const shown = Object.keys(pages).filter(p => (p !== "Stock" || K.keeps_stock) && (p !== "Diet" || K.diet));
+for (const p of K.plan) p.at = p.at || "";
+// the address says what is shown: Calendar.Month.2027-01-01
+const [part, shows, from] = decodeURIComponent(location.hash.slice(1)).split(".");
+const wanted = part === "Week" ? "Plan" : part;
+if (VIEWS.includes(shows)) view = shows;
+if (/^\d{4}-\d\d-\d\d$/.test(from || "") && !isNaN(at12(from))) cursor = from;
+let at = shown.includes(wanted) ? wanted : "Plan";
+const nav = document.getElementById("nav"), main = document.getElementById("main");
+const search = el("input", { type: "search", placeholder: "Search", "aria-label": "Search" });
+function show() {
+  for (const b of nav.querySelectorAll("button")) b.textContent === at ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current");
+  main.replaceChildren(...[pages[at]()].flat(9).filter(Boolean));
+  // where the week is wider than the window, it begins with today
+  const now = main.querySelector(".scroll .now");
+  if (now) now.closest(".scroll").scrollLeft = (now.closest(".head, .month > div") || now).offsetLeft - 60;
+}
+function open(p) {
+  if (!shown.includes(p)) return;
+  at = p;
+  history.replaceState(null, "", "#" + p + (p === "Calendar" ? `.${view}` + (cursor === today ? "" : `.${cursor}`) : ""));
+  show();
+}
+for (const p of shown) {
+  const b = el("button", { type: "button" }, p);
+  b.addEventListener("click", () => open(p));
+  nav.append(b);
+}
+search.addEventListener("input", () => {
+  words = search.value.trim().toLowerCase();
+  if (words && (at === "Today" || at === "Plan")) at = "Dishes";
+  show();
+});
+nav.append(search);
+document.getElementById("when").textContent = K.written ? `As of ${inText(K.written.slice(0, 10))}, ${K.written.slice(11, 16)}. It renews itself.` : "";
+show();
+
+// what was changed meanwhile comes by itself, but never while something is being read or looked for
+const idle = () => !document.hidden && !words && document.activeElement !== search && !document.querySelector("details[open]");
+const renew = () => { if (idle()) location.reload(); };
+setInterval(renew, 30000);
+let left = 0;
+document.addEventListener("visibilitychange", () => { if (document.hidden) left = Date.now(); else if (Date.now() - left > 3000) renew(); });
+</script>
+</body>
+</html>

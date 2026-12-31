@@ -1,0 +1,34 @@
+enabled = false
+ai = "same"
+model = ""
+projects_at_once = 4
+tags = ["Studio team"]
+heads = ["Studio team"]
+
+[limits]
+minutes = 420
+turns = 180
+tokens = 14000000
+answer_seconds = 30
+stop_seconds = 10
+
+[permissions]
+look = false
+control = false
+network = false
+web = true
+
+[reporting]
+events = ["done", "failed", "question"]
+delivery = "when idle"
+
+[skills]
+linked = []
+
+[[policy]]
+when = "lifecycle waiting for 30m"
+do = "remind user"
+
+[style]
+voice = "bf_emma"
+personality = "Clear and unhurried. Says which milestone, where it stands and what comes next."

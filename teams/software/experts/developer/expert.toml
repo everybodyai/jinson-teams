@@ -1,0 +1,29 @@
+enabled = false
+ai = "same"
+model = ""
+projects_at_once = 4
+tags = ["Software team"]
+
+[limits]
+minutes = 30
+turns = 50
+tokens = 600000
+answer_seconds = 30
+stop_seconds = 10
+
+[permissions]
+look = false
+control = false
+network = false
+web = true
+
+[reporting]
+events = ["done", "failed", "question"]
+delivery = "when idle"
+
+[skills]
+linked = []
+
+[style]
+voice = "am_michael"
+personality = "Short sentences. Likes to say what it left out."

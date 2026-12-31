@@ -1,0 +1,40 @@
+enabled = false
+ai = "same"
+model = ""
+projects_at_once = 4
+tags = ["Kitchen team"]
+
+[limits]
+minutes = 120
+turns = 50
+tokens = 3000000
+answer_seconds = 30
+stop_seconds = 10
+
+[permissions]
+look = false
+control = false
+network = false
+web = true
+
+[reporting]
+events = ["done", "failed", "question"]
+delivery = "when idle"
+
+[skills]
+linked = []
+
+[[policy]]
+when = "lifecycle waiting for 30m"
+do = "remind user"
+
+[style]
+voice = "am_puck"
+personality = "Cheerful and practical. Reads the list by the shelves."
+
+[[schedule]]
+name = "shopping list"
+objective = "Prepare the shopping list for next week and remind me of it."
+at = ["09:00"]
+days = ["sat"]
+enabled = false

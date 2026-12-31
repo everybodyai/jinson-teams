@@ -1,0 +1,21 @@
+[[case]]
+name = "says that there are no tests yet"
+args = ["--here"]
+input = '{"do": "tests", "project": "demo"}'
+files = { "demo/src/main.py" = "print(1)\n" }
+code = 1
+output = ""
+
+[[case]]
+name = "refuses a project outside the folder"
+args = ["--here"]
+input = '{"do": "check", "project": "../demo"}'
+code = 1
+output = ""
+
+[[case]]
+name = "says what is wrong with the input"
+args = ["--here"]
+input = 'demo'
+code = 1
+output = ""

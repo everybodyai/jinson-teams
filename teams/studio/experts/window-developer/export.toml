@@ -1,0 +1,15 @@
+format = 1
+name = "Window developer"
+made = "2026-12-29"
+notes = false
+skills = false
+tasks = false
+home = true
+
+[permissions]
+look = false
+control = false
+network = false
+web = true
+folders = ["~/Documents/Jinson teams/projects"]
+colleagues = true

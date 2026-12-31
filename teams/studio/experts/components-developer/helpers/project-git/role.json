@@ -1,0 +1,9 @@
+{
+  "projects": "{{THEIR_HOME}}/Documents/Jinson teams/projects",
+  "who": "Components developer",
+  "write": [
+    "src/ui/part_*.py",
+    "mockups/part_*"
+  ],
+  "may": []
+}

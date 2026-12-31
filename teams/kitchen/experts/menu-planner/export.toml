@@ -1,0 +1,17 @@
+format = 1
+name = "Menu planner"
+made = "2026-12-29"
+notes = false
+skills = false
+tasks = false
+home = true
+
+[permissions]
+look = false
+control = false
+network = false
+web = true
+folders = ["~/Documents/Jinson teams/kitchen"]
+everyday = ["reminders", "open"]
+hand_over = ["Food scout", "Stock keeper", "Shopper", "Recipe finder", "Cooking guide", "Dietitian", "Journalist", "Page developer"]
+colleagues = true

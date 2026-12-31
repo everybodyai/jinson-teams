@@ -1,0 +1,8 @@
+{
+  "projects": "{{THEIR_HOME}}/Documents/Jinson teams/projects",
+  "write": [
+    "src/main.py",
+    "src/ui/__init__.py",
+    "src/ui/page_*.py"
+  ]
+}

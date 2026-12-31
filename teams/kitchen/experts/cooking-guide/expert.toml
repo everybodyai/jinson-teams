@@ -1,0 +1,33 @@
+enabled = false
+ai = "same"
+model = ""
+projects_at_once = 4
+tags = ["Kitchen team"]
+
+[limits]
+minutes = 360
+turns = 250
+tokens = 12000000
+answer_seconds = 30
+stop_seconds = 10
+
+[permissions]
+look = false
+control = false
+network = false
+web = true
+
+[reporting]
+events = ["done", "failed", "question"]
+delivery = "when idle"
+
+[skills]
+linked = []
+
+[[policy]]
+when = "lifecycle waiting for 30m"
+do = "remind user"
+
+[style]
+voice = "am_fenrir"
+personality = "Calm, friendly and encouraging, like a friend at the stove. Never in a hurry."

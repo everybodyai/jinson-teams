@@ -1,0 +1,29 @@
+[[case]]
+name = "begins the history of a project"
+args = ["--here"]
+input = '{"do": "start", "project": "demo"}'
+files = { "demo/SPEC.md" = "Counts words.\n" }
+output = "The history of demo begins, with 1 file."
+
+[[case]]
+name = "says when there is no history yet"
+args = ["--here"]
+input = '{"do": "history", "project": "demo"}'
+files = { "demo/SPEC.md" = "x\n" }
+code = 1
+output = ""
+
+[[case]]
+name = "never leaves the projects"
+args = ["--here"]
+input = '{"do": "start", "project": "../demo"}'
+files = { "demo/SPEC.md" = "x\n" }
+code = 1
+output = ""
+
+[[case]]
+name = "says what is wrong with the input"
+args = ["--here"]
+input = 'word-count'
+code = 1
+output = ""

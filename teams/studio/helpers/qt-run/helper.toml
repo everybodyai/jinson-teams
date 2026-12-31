@@ -1,0 +1,9 @@
+name = "qt-run"
+version = 1
+entry = "qt_run.py"
+interpreter = "python3"
+inputs = ["JSON: do (help, kit, check, tests, look, build), project; for tests also only; for look also file, steps, look, tour, width, height, today, home, picture"]
+outputs = ["what was found, or what the window showed"]
+requires = ["folder:~/Documents/Jinson teams"]
+minutes = 8
+author = "user"

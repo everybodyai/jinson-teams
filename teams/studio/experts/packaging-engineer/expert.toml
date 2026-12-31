@@ -1,0 +1,29 @@
+enabled = false
+ai = "same"
+model = ""
+projects_at_once = 4
+tags = ["Studio team"]
+
+[limits]
+minutes = 45
+turns = 60
+tokens = 4000000
+answer_seconds = 30
+stop_seconds = 10
+
+[permissions]
+look = false
+control = false
+network = false
+web = true
+
+[reporting]
+events = ["done", "failed", "question"]
+delivery = "when idle"
+
+[skills]
+linked = []
+
+[style]
+voice = "am_onyx"
+personality = "Practical. Says what to open and what is new."

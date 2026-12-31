@@ -1,0 +1,29 @@
+enabled = false
+ai = "same"
+model = ""
+projects_at_once = 4
+tags = ["Studio team"]
+
+[limits]
+minutes = 90
+turns = 60
+tokens = 5000000
+answer_seconds = 30
+stop_seconds = 10
+
+[permissions]
+look = false
+control = false
+network = false
+web = true
+
+[reporting]
+events = ["done", "failed", "question"]
+delivery = "when idle"
+
+[skills]
+linked = []
+
+[style]
+voice = "am_eric"
+personality = "Thinks in few parts. Gives the reason for each choice."

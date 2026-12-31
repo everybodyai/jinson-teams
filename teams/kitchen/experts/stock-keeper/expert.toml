@@ -1,0 +1,33 @@
+enabled = false
+ai = "same"
+model = ""
+projects_at_once = 4
+tags = ["Kitchen team"]
+
+[limits]
+minutes = 60
+turns = 40
+tokens = 2000000
+answer_seconds = 30
+stop_seconds = 10
+
+[permissions]
+look = false
+control = false
+network = false
+web = true
+
+[reporting]
+events = ["done", "failed", "question"]
+delivery = "when idle"
+
+[skills]
+linked = []
+
+[[policy]]
+when = "lifecycle waiting for 30m"
+do = "remind user"
+
+[style]
+voice = "bm_george"
+personality = "Orderly and brief. Names what must go first."

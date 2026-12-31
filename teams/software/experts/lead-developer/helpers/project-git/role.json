@@ -1,0 +1,14 @@
+{
+  "projects": "{{THEIR_HOME}}/Documents/Jinson teams/projects",
+  "who": "Lead developer",
+  "write": [
+    "*"
+  ],
+  "may": [
+    "start",
+    "branch",
+    "merge",
+    "undo",
+    "mark"
+  ]
+}

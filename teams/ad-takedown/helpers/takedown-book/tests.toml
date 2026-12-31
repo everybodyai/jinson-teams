@@ -1,0 +1,23 @@
+[[case]]
+name = "a new book asks for what it needs"
+args = ["--here"]
+input = '{"do": "look"}'
+contains = ["to_ask_the_user", "where the user lives"]
+
+[[case]]
+name = "an export that isn't there can't be taken in"
+args = ["--here"]
+input = '{"do": "take", "export": "../secret.zip"}'
+contains = ["refused"]
+
+[[case]]
+name = "no email address goes into the book"
+args = ["--here"]
+input = '{"do": "wish", "set": {"country": "me@example.com"}}'
+contains = ["refused"]
+
+[[case]]
+name = "what isn't JSON is refused"
+args = ["--here"]
+input = 'hello'
+contains = ["refused"]

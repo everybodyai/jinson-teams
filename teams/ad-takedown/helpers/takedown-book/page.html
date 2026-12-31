@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Which advertisers have my data</title>
+<style>
+:root{--ink:#14262b;--soft:#52666b;--line:#d9e3e2;--ground:#f3f7f6;--card:#fff;--mark:#12666f;--track:#e8f0ef;--good:#1a6b43;--goodbg:#e3f3ea;--warn:#8a4b00;--warnbg:#fdf0dc}
+@media (prefers-color-scheme:dark){:root{--ink:#e8f0ef;--soft:#a3b5b8;--line:#2c3f43;--ground:#101a1d;--card:#18262a;--mark:#4fb3bd;--track:#22343a;--good:#8fdcb0;--goodbg:#173527;--warn:#f3c27a;--warnbg:#3a2a12}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.55 system-ui,"Ubuntu","Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:48px 20px 80px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.12;margin:0 0 12px;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:23px;margin:52px 0 14px}h3{font-size:20px;line-height:1.3;margin:0 0 6px}
+p{margin:0 0 10px}.lines{white-space:pre-line}.soft{color:var(--soft)}.small{font-size:14.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:0 0 16px}
+.tag{display:inline-flex;gap:6px;align-items:center;font-size:14px;border-radius:99px;padding:2px 11px;background:var(--goodbg);color:var(--good)}.tag.warn{background:var(--warnbg);color:var(--warn)}
+.bars{display:grid;grid-template-columns:minmax(90px,34%) 1fr;gap:7px 14px;margin:14px 0 12px;align-items:center}
+.bars .n{overflow-wrap:anywhere;line-height:1.25;font-size:15.5px}.bars .b{display:flex;align-items:center;gap:9px;min-height:22px;border-left:1px solid var(--line)}
+.bars i{display:block;height:16px;background:var(--mark);border-radius:0 4px 4px 0;min-width:2px}.bars b{font-weight:550;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.glance{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0 36px}
+.tile{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--ink);text-decoration:none}.tile:hover{border-color:var(--mark)}
+.tile b{display:block;font-size:30px;line-height:1.15;font-weight:650;letter-spacing:-.02em;overflow-wrap:anywhere}.tile b.long{font-size:20px;letter-spacing:0;line-height:1.3}.tile i{font-style:normal;font-size:15px;color:var(--soft)}.tile span{display:block;font-size:14.5px;line-height:1.35;color:var(--soft);margin-top:6px}
+button{display:block;margin:4px 0 16px;font:inherit;font-size:15px;color:var(--mark);background:none;border:1px solid var(--line);border-radius:99px;padding:5px 16px;cursor:pointer}button:hover{border-color:var(--mark)}
+.foot{margin-top:28px}.never{margin-top:14px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--soft);font-weight:500}
+.done h3{text-decoration:line-through;color:var(--soft)}a{color:var(--mark)}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px;border-radius:4px}
+@media (max-width:640px){.glance{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.bars{grid-template-columns:1fr;gap:2px}.bars .b{margin-bottom:10px}.card{padding:18px}}
+@media print{:root{--ink:#14262b;--soft:#52666b;--line:#d9e3e2;--card:#fff;--mark:#12666f;--track:#e8f0ef}body{background:#fff}main{padding:0}.card,.tile{break-inside:avoid}button{display:none}.col i,.bars i,.when i,.when .t{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+.row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}.row button{margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.two label{font-size:15px;color:var(--soft)}input{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:9px;padding:9px 12px;margin-top:4px}
+button.main,a.main{background:var(--mark);color:var(--card);border-color:var(--mark)}a.main{display:inline-block;font-size:15px;border-radius:99px;padding:6px 18px;text-decoration:none}
+.mail{white-space:pre-line;background:var(--track);border-radius:10px;padding:16px 18px;font-size:15.5px;margin:10px 0 14px;overflow-wrap:anywhere}.mail mark{background:var(--warnbg);color:var(--warn);border-radius:4px;padding:0 3px}
+.to{margin:8px 0 12px;overflow-wrap:anywhere}.to b{font-weight:600}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.chips span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 13px;font-size:15px}
+details + .row{margin-top:14px}h2 + .card + h3,.card + h3{margin-top:26px}
+.sent{display:inline-flex;gap:8px;align-items:center;font-size:15px;cursor:pointer}.sent input{width:19px;height:19px;margin:0;accent-color:var(--mark)}
+.step{display:grid;grid-template-columns:30px 1fr;gap:4px 14px}.step input{width:21px;height:21px;margin:4px 0 0;accent-color:var(--mark)}.head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;align-items:baseline}
+.n{display:inline-block;color:var(--soft);font-weight:500}.late{color:var(--warn);font-weight:600}td .tag{white-space:nowrap}td.firm{min-width:150px;font-weight:550}
+@media (max-width:560px){.two{grid-template-columns:1fr}}
+@media print{input,.noprint{display:none}}
+.clicks{margin:.6em 0;padding-left:1.4em}.clicks li{margin:.15em 0;padding-left:.2em}.clicks li::marker{color:var(--soft,inherit)}
+</style>
+</head>
+<body><main id="m"></main>
+<script>
+const B = /*BOOK*/null;
+const m = document.getElementById('m');
+// everything that comes from the data is put in as text, never as HTML
+const clicks = t => { const l = t.split('\n').map(x => x.replace(/^\s*(\d+[.)]|[-•*])\s+/, '').trim()).filter(Boolean); return l.length > 1 ? el('ol', 'clicks', ...l.map(x => el('li', '', x))) : el('p', '', t); };
+const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; for (const k of kids.flat()) if (k != null && k !== '' && k !== false) e.append(k); return e; };
+const lang = /^[a-z]{2,3}(-[A-Za-z0-9]+)*$/.test(B.language || '') ? B.language : 'en';
+const num = v => Number(v).toLocaleString(lang), many = (n, one, more) => `${num(n)} ${n === 1 ? one : more}`;
+const day = d => new Date(d + 'T12:00:00').toLocaleDateString(lang === 'en' ? 'en-GB' : lang, {day: 'numeric', month: 'long', year: 'numeric'});
+const link = (u, t) => { if (!/^https?:\/\//.test(u || '')) return t || u; const a = el('a', '', t || u.replace(/^https?:\/\/(www\.)?/, '').replace(/^(.{69}).{2,}$/, '$1…')); a.href = u; a.rel = 'noreferrer'; a.target = '_blank'; return a; };
+// what the user writes here stays in this browser: no AI sees it
+const store = {get: k => { try { return localStorage.getItem('takedown ' + k) || ''; } catch { return ''; } }, set: (k, v) => { try { v ? localStorage.setItem('takedown ' + k, v) : localStorage.removeItem('takedown ' + k); } catch {} }};
+const me = {name: store.get('name'), email: store.get('email')};
+const mine = t => t.replaceAll('[your name]', me.name || '[your name]').replaceAll('[your email]', me.email || '[your email]');
+const T = B.totals, F = B.firms, how = (h) => B.hows[h];
+const button = (t, f, cls) => { const b = el('button', cls || '', t); b.type = 'button'; b.onclick = () => f(b); return b; };
+async function copy(t, b) {
+  try { await navigator.clipboard.writeText(t); } catch { const x = el('textarea'); x.value = t; document.body.append(x); x.select(); document.execCommand('copy'); x.remove(); }
+  const was = b.textContent; b.textContent = 'Copied'; setTimeout(() => b.textContent = was, 1500);
+}
+function some(all, few, make) { // the first few, and the rest when asked for
+  if (all.length <= few + 3) return make(all);
+  const d = el('div', '', make(all.slice(0, few)), button(`Show all ${num(all.length)}`, () => d.replaceChildren(make(all)))); return d;
+}
+function bars(rows, unit) {
+  const most = Math.max(...rows.map(r => r[1]), 1);
+  return el('div', 'bars', rows.flatMap(([n, v]) => { const i = el('i'); i.style.width = v / most * 72 + '%'; const b = el('div', 'b', i, el('b', '', num(v))); b.title = `${n}: ${num(v)} ${unit}`; return [el('div', 'n', n), b]; }));
+}
+
+m.append(el('h1', '', B.headline?.title || (F.length ? `${many(T.firms, 'firm', 'firms')} and your data` : 'Which advertisers have my data')));
+m.append(el('p', 'soft', B.headline?.text || (F.length ? 'From the exports you asked the services for. What to do about it is below.' : 'Nothing is here yet. Put an export into the folder, and ask the Takedown lead to begin.')));
+const withMail = F.filter(f => f.mail && !f.case && f.first), waiting = F.filter(f => f.case && !f.case.outcome), closed = F.filter(f => f.case?.outcome), next = withMail.filter(f => f.address.email || f.address.form);
+const tile = (n, what, to) => { const a = el('a', 'tile', el('b', '', n), el('span', '', what)); a.href = to; return a; };
+if (F.length) m.append(el('nav', 'glance', [
+  tile(num(T.firms), 'firms are named in your exports', '#all'), T.how.list && tile(num(T.how.list), 'used a list with you on it', '#how'), T.how.reported && tile(num(T.how.reported), `reported what you did: ${many(T.activities_reported, 'time', 'times')}`, '#how'),
+  tile(num(next.length), 'first mails are ready to send', '#mails'), tile(num(T.mails_sent), T.overdue ? `mails are sent, ${num(T.overdue)} without an answer in time` : 'mails are sent', '#cases'), tile(num(B.steps.filter(s => s.state === 'open').length), 'switches to turn off', '#steps')].filter(Boolean)));
+
+if (B.steps.length) {
+  m.append(Object.assign(el('h2', '', '1. Turn it off at the source'), {id: 'steps'}), el('p', 'soft', 'Each of these works on many firms at once. So they come before the mails.'));
+  for (const s of B.steps) {
+    const c = el('input'); c.type = 'checkbox'; c.checked = s.state === 'done' || !!store.get('step ' + s.title); c.setAttribute('aria-label', 'Done: ' + s.title);
+    const card = el('section', 'card step' + (c.checked ? ' done' : ''), c, el('div', '', el('h3', '', s.title), el('p', '', s.why), clicks(s.what), s.place && !s.what.includes('\n') && el('p', 'small', el('b', '', s.place)), el('p', 'small soft', s.source ? 'Where this is written: ' : 'This wasn’t read on the service’s own page: the menu may be called something else.', s.source && link(s.source))));
+    c.onchange = () => { store.set('step ' + s.title, c.checked ? '1' : ''); card.classList.toggle('done', c.checked); }; m.append(card);
+  }
+}
+
+const states = {'found twice': ['', '✓ Two experts found the same, each on their own'], 'on the list': ['', '✓ Read on the firm’s own page'], 'made up': ['warn', 'Made up, like the firm'], 'not sure': ['warn', '! Check this yourself: the two didn’t find the same'],
+  'not found': ['warn', '! No address found'], 'being looked for': ['warn', 'Still being looked for'], 'to look for': ['warn', 'Not looked for yet']};
+const redraw = [];
+// which ones are ticked as sent, and the sentence that tells Jinson
+const sent = new Set((store.get('sent ' + B.made) || '').split('\n').filter(n => withMail.some(f => f.name === n) || F.some(f => f.name === n && f.mail && f.case)));
+const tell = el('section', 'card'); tell.id = 'tell';
+function drawTell() {
+  const says = `Takedown lead, I sent the mails to ${[...sent].join(', ')} today.`;
+  tell.replaceChildren(...(sent.size ? [el('p', '', el('b', '', `${many(sent.size, 'mail', 'mails')} sent? Tell Jinson, `), 'so that it counts the days until they must answer:'), el('div', 'mail', says), el('div', 'row', button('Copy for Jinson', b => copy(says, b), 'main'))]
+    : [el('p', 'soft', 'Tick “Sent” at each mail that is out. Then there is a sentence here to copy to Jinson, and the days until they must answer are counted.')]));
+}
+function sentBox(n) {
+  const c = el('input'), l = el('label', 'sent', c, 'Sent'); c.type = 'checkbox'; c.checked = sent.has(n);
+  c.onchange = () => { c.checked ? sent.add(n) : sent.delete(n); store.set('sent ' + B.made, [...sent].join('\n')); drawTell(); }; return l;
+}
+function mailCard(f, n) {
+  const a = f.address, [cls, says] = states[a.state] || ['warn', a.state], box = el('div', 'mail'), row = el('div', 'row noprint');
+  const card = el('section', 'card', el('div', 'head', el('h3', '', n && el('span', 'n', n + '.\u00a0'), f.name), f.field && el('span', 'soft small', f.field)), f.why && el('p', '', f.why),
+    el('p', 'soft small', f.ways.map(w => `${B.services[w.service] || w.service}: ${how(w.how)}${w.times > 1 ? `, ${num(w.times)} times` : ''}${w.last ? `, last on ${day(w.last)}` : ''}`).join('. ') + '.'),
+    el('p', 'to', el('b', '', 'To: '), a.email || (a.form ? 'their form, ' : 'not known. Look for “privacy” at the foot of their website.'), !a.email && a.form && link(a.form)), el('p', '', el('span', 'tag ' + cls, says)),
+    a.note && el('p', 'small', a.note), (a.either || []).map(x => el('p', 'small', x.email || link(x.form), ', from ', link(x.source))),
+    el('p', 'small soft', a.source && 'Read on ', a.source && link(a.source), a.email && a.form && '. There is a form, too: ', a.email && a.form && link(a.form), a.opt_out && a.opt_out !== a.form && '. And a switch: ', a.opt_out && a.opt_out !== a.form && link(a.opt_out)));
+  const draw = () => {
+    const s = mine(f.mail.subject), b = mine(f.mail.body);
+    box.replaceChildren(el('b', '', s), '\n\n', ...b.split(/(\[your (?:name|email)\])/).map(x => /^\[your/.test(x) ? el('mark', '', x) : x));
+    const open = el('a', 'main', 'Open in my mail program'); open.href = `mailto:${encodeURIComponent(a.email).replace('%40', '@')}?subject=${encodeURIComponent(s)}&body=${encodeURIComponent(b.replaceAll('\n', '\r\n'))}`;
+    const form = el('a', 'main', 'Open their form'); form.href = a.form; form.target = '_blank'; form.rel = 'noreferrer';
+    row.replaceChildren(...[a.email ? open : /^https?:/.test(a.form || '') && form, button('Copy the text', x => copy(b, x)), a.email && button('Copy the address', x => copy(a.email, x)), sentBox(f.name)].filter(Boolean));
+  };
+  redraw.push(draw); draw(); card.append(el('details', '', el('summary', '', {stop: 'The mail', remind: 'The reminder', answer: 'The answer to them'}[f.mail.kind]), box), row); card.querySelector('details').open = n === 1; return card;
+}
+const due = F.filter(f => f.case && f.mail);
+if (withMail.length || due.length) {
+  m.append(Object.assign(el('h2', '', (B.steps.length ? '2. ' : '') + 'Write to these first'), {id: 'mails'}), el('p', 'soft', 'Put your name in, and the email address the firms are likely to know you by. Both stay in this browser: no AI sees them. Read each mail before you send it; nothing is sent by itself.'));
+  const field = (k, label, type) => { const i = el('input'); i.type = type; i.value = me[k]; i.autocomplete = k; i.oninput = () => { me[k] = i.value.trim(); store.set(k, me[k]); redraw.forEach(d => d()); }; return el('label', '', label, i); };
+  m.append(el('section', 'card two noprint', field('name', 'Your name', 'text'), field('email', 'Your email address', 'email')));
+  if (due.length) m.append(el('h3', '', 'These need another mail'), el('p', 'soft', 'They haven’t answered in time, or want something.'), ...due.map(f => mailCard(f)));
+  m.append(some([...next, ...withMail.filter(f => !next.includes(f))].map((f, i) => mailCard(f, i + 1)), 10, k => el('div', '', k)));
+  drawTell(); m.append(tell);
+}
+if (waiting.length || closed.length) {
+  m.append(Object.assign(el('h2', '', 'What became of your mails'), {id: 'cases'}));
+  const t = el('table', '', el('tr', '', ['Firm', 'Sent', 'Answer due', 'How it stands'].map(h => el('th', '', h))));
+  for (const f of [...waiting, ...closed]) t.append(el('tr', '', el('td', 'firm', f.name), el('td', '', day(f.case.sent)), el('td', f.case.late ? 'late' : '', f.case.outcome ? '–' : day(f.case.due) + (f.case.late ? ', overdue' : '')), el('td', '', f.case.outcome ? B.outcomes[f.case.outcome] + (f.case.note ? ': ' + f.case.note : '') : f.case.reminded ? 'reminded on ' + day(f.case.reminded) : 'waiting')));
+  m.append(el('div', 'scroll', t));
+}
+if (F.length) {
+  m.append(Object.assign(el('h2', '', 'How they got to you'), {id: 'how'}), el('section', 'card', el('p', 'soft small', 'Firms, by what the exports say. One can be in several.'), bars(Object.keys(B.hows).filter(h => T.how[h]).map(h => [how(h), T.how[h]]), 'firms')));
+  const loud = F.map(f => [f.name, f.ways.filter(w => w.how === 'reported').reduce((n, w) => n + w.times, 0)]).filter(x => x[1]).sort((a, b) => b[1] - a[1]);
+  if (loud.length > 2) m.append(el('section', 'card', el('h3', '', 'Who reported you most'), el('p', 'soft small', 'Times their website or app told the service what you did.'), some(loud, 10, k => bars(k, 'times'))));
+  const fields = Object.entries(T.fields).filter(x => x[0] !== 'not sorted').sort((a, b) => b[1] - a[1]);
+  if (fields.length > 2) m.append(el('section', 'card', el('h3', '', 'What kind of firms they are'), el('p', 'soft small', 'Sorted by an AI, mostly by their names: some will be in the wrong place.'), bars(fields, 'firms')));
+}
+if (B.guesses.length) m.append(el('h2', '', 'What they guess about you'), el('p', 'soft', 'This is what ads are chosen by. A guess is a guess, right or wrong.'), some(B.guesses.map(g => el('span', '', g.what)), 40, k => el('div', 'chips', k)));
+if (F.length) {
+  const find = el('input'); find.placeholder = 'Find a firm'; find.setAttribute('aria-label', 'Find a firm'); const list = el('div');
+  const table = fs => el('div', 'scroll', el('table', '', el('tr', '', ['Firm', 'What it did', 'Named by', ''].map(h => el('th', '', h))), fs.map(f => {
+    const last = el('td'), tr = el('tr', '', el('td', 'firm', f.name), el('td', '', [...new Set(f.ways.map(w => how(w.how)))].join('; ')), el('td', '', [...new Set(f.ways.map(w => B.services[w.service] || w.service))].join(', ')), last);
+    if (f.first || f.case) last.append(el('span', 'soft small', f.case ? 'written to' : 'among the first')); else if (f.mail) last.append(button('Mail', b => { const td = el('td', '', mailCard(f)); td.colSpan = 4; tr.after(el('tr', '', td)); b.remove(); }));
+    return tr; })));
+  find.oninput = () => { const q = find.value.trim().toLowerCase(), fs = F.filter(f => f.name.toLowerCase().includes(q)); list.replaceChildren(fs.length ? some(fs, 25, table) : el('p', 'soft', 'No firm of that name.')); };
+  m.append(Object.assign(el('h2', '', `All ${num(F.length)} firms`), {id: 'all'}), el('p', 'soft', 'There is a mail for each, but an address only for those that were looked up. Want more? “Takedown lead, take the next ten.”'), find, list); find.oninput();
+}
+m.append(el('h2', '', 'What this comes from'));
+const t = el('table', '', el('tr', '', ['Export', 'From', 'Opened', 'Left shut'].map(h => el('th', '', h))));
+for (const x of B.taken) t.append(el('tr', '', el('td', '', x.export), el('td', '', B.services[x.service] || x.service), el('td', '', x.opened.map(o => o.split('/').pop()).join(', ') + (x.wrong.length ? '. Couldn’t be read: ' + x.wrong.join('; ') : '')), el('td', '', many(x.shut, 'file', 'files'))));
+m.append(B.taken.length ? el('div', 'scroll', t) : el('p', 'soft', 'No export is in yet.'));
+m.append(el('p', 'soft small', 'Only the files about advertising are opened. The names of the firms, what each did and the guesses went to the AI you use; the names of firms also to a search engine, to find their addresses.'));
+m.append(el('p', 'soft small foot', `Made on ${day(B.made)} by AIs and a program. They can be wrong: a firm can be mistaken for another of the same name, an address can be old. What an export doesn’t name isn’t here. This is no legal advice. The page is a file on your computer, and loads nothing from the web.`));
+m.append(button('Print, or save as PDF', () => window.print()));
+</script></body></html>

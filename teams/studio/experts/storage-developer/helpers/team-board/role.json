@@ -1,0 +1,17 @@
+{
+  "projects": "{{THEIR_HOME}}/Documents/Jinson teams/projects",
+  "who": "Storage developer",
+  "team": [
+    "Studio lead",
+    "Domain analyst",
+    "Interaction designer",
+    "Design lead",
+    "Systems architect",
+    "Engine developer",
+    "Window developer",
+    "Components developer",
+    "Test engineer",
+    "Code critic",
+    "Packaging engineer"
+  ]
+}

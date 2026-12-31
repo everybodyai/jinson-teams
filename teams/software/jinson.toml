@@ -1,0 +1,52 @@
+format = 1
+made = "2026-12-29"
+history = false
+
+[[item]]
+kind = "expert"
+id = "code-reviewer"
+name = "Code reviewer"
+about = "Reads a project's program and tests and says what must change and what is good."
+
+[[item]]
+kind = "expert"
+id = "developer"
+name = "Developer"
+about = "Writes and mends the program of a project, as its SPEC.md says."
+
+[[item]]
+kind = "expert"
+id = "lead-developer"
+name = "Lead developer"
+about = "Has a small program made by the team: plans it, hands out the work, and sees it built and tested."
+
+[[item]]
+kind = "expert"
+id = "release-engineer"
+name = "Release engineer"
+about = "Builds a project into one file that runs, tries it and writes how to use it."
+
+[[item]]
+kind = "expert"
+id = "tester"
+name = "Tester"
+about = "Writes and runs the tests of a project, from its SPEC.md, and says what fails."
+
+[[note]]
+group = "Software team"
+made = true
+text = """
+- What the team needs, each part, how it is made and what to do without it. Whoever finds something missing looks with `setup` first: most often it is there and only has to be allowed.
+- The folder `~/Documents/Jinson teams/projects`, with a folder for each project. The Lead developer makes a project with `project-files`, `new`. The user allows the folder once, under Files.
+- The helpers, one Python file each that needs only Python 3 (Jinson finds it, whatever it is called on this computer: `python3`, `python` or `py`). Each of us has a copy of its own, and the user approves each. Their input is a JSON object with `do` and `project`, and each README holds every input.
+- `project-files` (all of us) lists, reads, writes and takes away files of a project. `project-git` (all of us) keeps the history, on this computer only; it needs `git`, 2.28 or newer. `team-board` (all of us) is where we talk to each other, kept in the project as `TEAM.md`. `project-run` (all but the Lead developer) checks, tests, runs and builds.
+- `project-run` runs a project's code only shut away, with bubblewrap (`bwrap`), without the network and the user's files. Without bubblewrap no code is run: the user installs it with the system's package manager. Without PyInstaller it builds only the file that runs with Python, which is enough.
+- Who may write what, in `role.json` beside each helper: Lead developer `SPEC.md` and `CHANGES.md`, and only it makes projects, branches and versions; Developer `src/`; Tester `tests/`; Release engineer `README.md`; Code reviewer nothing.
+- If a helper is missing for one of us: `setup` says who has it. Take it over from one who can run it, with `helper_propose`, `like` that one, and in `files` only a `role.json` of your own.
+- If none of us has it: the Lead developer has it made anew, once, for all of us, and tells the user that it is a new one. The documents `helper project-files` and so on say how each was: every input, what comes back and its tests; keep to that. Once the user approved it and it works, the others take it over from that one, and the user approves each.
+- How a program is laid out: a Python package in `src/`, called like the project with `_` for `-`, started by its `__main__.py`; tests in `tests/test_*.py` with unittest; the standard library only. `build` makes `dist/<project>.pyz`, once the tests pass.
+"""
+
+[[group]]
+name = "Software team"
+about = "Makes small Python programs and tools for the terminal, and mends or extends those it made: plans, writes, tests and reviews them, and gives you one file to run. A program with windows that is to look good is work for a team like the Studio team."

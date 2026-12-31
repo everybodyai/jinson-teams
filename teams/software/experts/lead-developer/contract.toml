@@ -1,0 +1,42 @@
+[workflow]
+initial = "planning"
+
+[[workflow.state]]
+name = "planning"
+description = "make the project and write SPEC.md"
+next = ["making"]
+minutes = 10
+forceable = false
+report_on_enter = false
+notify_user = false
+final = false
+
+[[workflow.state]]
+name = "making"
+description = "the Developer writes the program, the Tester its tests"
+next = ["improving"]
+minutes = 40
+forceable = false
+report_on_enter = false
+notify_user = false
+final = false
+
+[[workflow.state]]
+name = "improving"
+description = "faults and the review are worked through"
+next = ["delivering", "making"]
+minutes = 60
+forceable = true
+report_on_enter = false
+notify_user = false
+final = false
+
+[[workflow.state]]
+name = "delivering"
+description = "the Release engineer builds it, and the user is told"
+next = ["improving"]
+minutes = 15
+forceable = false
+report_on_enter = false
+notify_user = false
+final = true

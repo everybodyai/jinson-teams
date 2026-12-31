@@ -1,0 +1,9 @@
+name = "takedown-book"
+version = 1
+entry = "takedown_book.py"
+interpreter = "python3"
+inputs = ["JSON: do (help, look, wish, add, take, drop, sort, merge, contact, letter, step, sent, answered, headline), and what each needs"]
+outputs = ["what the book has, or what was written in it; or refused, and why"]
+requires = ["folder:~/Documents/Jinson teams/ad-takedown"]
+minutes = 15
+author = "user"

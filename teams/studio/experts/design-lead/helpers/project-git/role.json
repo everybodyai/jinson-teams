@@ -1,0 +1,10 @@
+{
+  "projects": "{{THEIR_HOME}}/Documents/Jinson teams/projects",
+  "who": "Design lead",
+  "write": [
+    "LOOK.md",
+    "mockups/look_*",
+    "src/ui/look.py"
+  ],
+  "may": []
+}

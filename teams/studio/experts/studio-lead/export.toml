@@ -1,0 +1,16 @@
+format = 1
+name = "Studio lead"
+made = "2026-12-29"
+notes = false
+skills = false
+tasks = false
+home = true
+
+[permissions]
+look = false
+control = false
+network = false
+web = true
+folders = ["~/Documents/Jinson teams/projects"]
+hand_over = ["Domain analyst", "Interaction designer", "Design lead", "Systems architect", "Storage developer", "Engine developer", "Window developer", "Components developer", "Test engineer", "Code critic", "Packaging engineer"]
+colleagues = true
