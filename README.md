@@ -55,21 +55,19 @@ newer, and runs nothing of the team.
 
 ## Share a team
 
-Teams are shared as text, so that everybody can read them here. We don't take zip files; the zips to download are made from the text.
+1. Export it from Jinson: **Experts**, then **Export or import**. Tick the team, and leave the history out. You get one file,
+   `<your-team>.jinson.zip`.
+2. Read it through: your name, your folders, keys and anything private must not be in it. What you share here is public at
+   once, and copies may stay even if it is removed later. To read all of it as plain text, run
+   `python3 team.py unpack <your-team>.jinson.zip <a new folder>` in a copy of this repository.
+3. Drop the file into **[the form](https://github.com/everybodyai/jinson-teams/issues/new?template=share-a-team.yml)**, and say what
+   the team does and what it needs. You need a free GitHub account.
 
-1. Export it from Jinson: **Experts**, then **Export or import**. Tick the team, and leave the history out.
-2. Make a folder of text from it: `python3 team.py unpack <file>.jinson.zip submissions/<your-team>`
-3. Read it through: your name, your folders, keys and anything private must not be in it. What you share here is public at
-   once, and copies may stay even if it is removed later.
-4. Say in its `README.md` what the team does, what it needs, and who made it, if you want to be named.
-5. Hand it in, with a free GitHub account, in one of two ways:
-   - **A pull request** that adds the folder. Without git: open [submissions](submissions), choose **Add file**, **Upload
-     files**, and drag your folder there. GitHub makes the pull request for you.
-   - **[The form](https://github.com/everybodyai/jinson-teams/issues/new?template=share-a-team.yml)**, if the folder is in a
-     public repository of your own already: give us the link.
+If you know your way around GitHub, you can open a pull request instead. Add the folder that `team.py unpack` makes, as
+`submissions/<your-team>`, and say in its `README.md` what the team does, what it needs, and who made it, if you want to be named.
 
-**What happens then.** We look at it, and may ask you something there. If we accept it, we move it to `teams/`
-and add it to this page and to [Jinson's site](https://jinson.everybodyai.dev/#teams) by hand, so it takes a while. We don't
+**What happens then.** We make plain text from your file, look at it, and may ask you something there. If we accept it, we put it
+into `teams/`, where everybody can read it, and add it to this page and to [Jinson's site](https://jinson.everybodyai.dev/#teams) by hand, so it takes a while. We don't
 take a team that hides what it does, sends data where one wouldn't expect it, gets around Jinson's permissions, or is made to harm
 or deceive people. We may also say no for other reasons.
 
