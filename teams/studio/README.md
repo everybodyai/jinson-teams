@@ -20,3 +20,4 @@ Makes desktop programs with windows that look and feel finished, and goes on wit
 **What it needs:** Linux; Python 3 with Qt, git and bubblewrap.
 
 It comes with Jinson: on the page **Experts**, choose **Ready-made teams**.
+Or [download this folder as a zip](https://github.com/everybodyai/jinson-teams/releases/download/teams/studio.jinson.zip), and take it in with **Export or import**.

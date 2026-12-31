@@ -5,12 +5,12 @@ with a job of their own that work together as a team. Here are ours, as plain te
 
 ## Our teams
 
-| Team | Experts | What it does | What it needs |
-| --- | --- | --- | --- |
-| [Kitchen team](teams/kitchen) | 9 | Plans the week, keeps the stock and the shopping list, finds recipes and videos, and cooks along with you step by step | Python 3; the browser extension, for recipes and videos |
-| [Ad takedown team](teams/ad-takedown) | 8 | Finds out which advertisers have your data, says what to switch off, and writes the mails that ask them to stop and to delete it. You send them yourself | Python 3; the browser extension, to look up whom to write to |
-| [Software team](teams/software) | 5 | Makes small Python programs for the terminal: plans, writes, tests and reviews them, and gives you one file to run | Linux; Python 3, git and bubblewrap |
-| [Studio team](teams/studio) | 12 | Makes desktop programs with windows, version after version. A version takes hours, and much of your AI plan | Linux; Python 3 with Qt, git and bubblewrap |
+| Team | Experts | What it does | What it needs | Download |
+| --- | --- | --- | --- | --- |
+| [Kitchen team](teams/kitchen) | 9 | Plans the week, keeps the stock and the shopping list, finds recipes and videos, and cooks along with you step by step | Python 3; the browser extension, for recipes and videos | [zip](https://github.com/everybodyai/jinson-teams/releases/download/teams/kitchen.jinson.zip) |
+| [Ad takedown team](teams/ad-takedown) | 8 | Finds out which advertisers have your data, says what to switch off, and writes the mails that ask them to stop and to delete it. You send them yourself | Python 3; the browser extension, to look up whom to write to | [zip](https://github.com/everybodyai/jinson-teams/releases/download/teams/ad-takedown.jinson.zip) |
+| [Software team](teams/software) | 5 | Makes small Python programs for the terminal: plans, writes, tests and reviews them, and gives you one file to run | Linux; Python 3, git and bubblewrap | [zip](https://github.com/everybodyai/jinson-teams/releases/download/teams/software.jinson.zip) |
+| [Studio team](teams/studio) | 12 | Makes desktop programs with windows, version after version. A version takes hours, and much of your AI plan | Linux; Python 3 with Qt, git and bubblewrap | [zip](https://github.com/everybodyai/jinson-teams/releases/download/teams/studio.jinson.zip) |
 
 These four also come with Jinson: on the page **Experts**, choose **Ready-made teams**.
 
@@ -38,13 +38,14 @@ teams/kitchen/
 
 Our four are in Jinson already. For any other:
 
-1. Get this repository: `git clone https://github.com/everybodyai/jinson-teams`, or **Code**, **Download ZIP** above, and
-   unpack it.
-2. Read the team's folder, above all its helpers.
-3. In the repository's folder, run `python3 team.py pack teams/<team>`. It needs Python 3.11 or newer, runs nothing of the
-   team, and makes `<team>.jinson.zip`, the one file that Jinson takes in.
-4. In Jinson, open **Experts**, choose **Export or import**, and pick that file.
-5. Look at what the experts ask for. Then approve what you agree with, and switch the team on.
+1. Read the team's folder, above all its helpers.
+2. Download its zip from [the list above](#our-teams), or from [the release](https://github.com/everybodyai/jinson-teams/releases/tag/teams),
+   which has one for every team here. It is made from the team's folder, anew whenever the folder changes.
+3. In Jinson, open **Experts**, choose **Export or import**, and pick that file.
+4. Look at what the experts ask for. Then approve what you agree with, and switch the team on.
+
+You can also make the zip yourself, from a copy of this repository: `python3 team.py pack teams/<team>`. It needs Python 3.11 or
+newer, and runs nothing of the team.
 
 > [!WARNING]
 > **Look before you trust.** An expert's helpers are programs that run on your computer with your rights. A team arrives
@@ -54,7 +55,7 @@ Our four are in Jinson already. For any other:
 
 ## Share a team
 
-Teams are shared as text, so that everybody can read them here. We don't take zip files.
+Teams are shared as text, so that everybody can read them here. We don't take zip files; the zips to download are made from the text.
 
 1. Export it from Jinson: **Experts**, then **Export or import**. Tick the team, and leave the history out.
 2. Make a folder of text from it: `python3 team.py unpack <file>.jinson.zip submissions/<your-team>`

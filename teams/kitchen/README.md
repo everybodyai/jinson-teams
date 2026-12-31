@@ -17,3 +17,4 @@ For anything about food, from “what's for dinner?” to a menu for guests. Pla
 **What it needs:** Python 3; the browser extension, for recipes and videos.
 
 It comes with Jinson: on the page **Experts**, choose **Ready-made teams**.
+Or [download this folder as a zip](https://github.com/everybodyai/jinson-teams/releases/download/teams/kitchen.jinson.zip), and take it in with **Export or import**.

@@ -13,3 +13,4 @@ Makes small Python programs and tools for the terminal, and mends or extends tho
 **What it needs:** Linux; Python 3, git and bubblewrap.
 
 It comes with Jinson: on the page **Experts**, choose **Ready-made teams**.
+Or [download this folder as a zip](https://github.com/everybodyai/jinson-teams/releases/download/teams/software.jinson.zip), and take it in with **Export or import**.

@@ -16,3 +16,4 @@ For getting rid of advertisers: which firms have your data for ads, what they di
 **What it needs:** Python 3; the browser extension, to look up whom to write to.
 
 It comes with Jinson: on the page **Experts**, choose **Ready-made teams**.
+Or [download this folder as a zip](https://github.com/everybodyai/jinson-teams/releases/download/teams/ad-takedown.jinson.zip), and take it in with **Export or import**.

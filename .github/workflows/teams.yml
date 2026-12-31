@@ -1,0 +1,50 @@
+# Keeps the release "teams" up to date: a zip of each team's folder, as Jinson imports it, made anew whenever a team changes.
+# Only folders of teams/ are packed, which are the teams we looked at; submissions/ is not. Nothing of a team is run.
+name: Teams as zips
+
+on:
+  push:
+    branches: [main]
+    paths: ["teams/**", "team.py", ".github/workflows/teams.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: teams
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pack every team
+        run: |
+          mkdir out && cd out
+          for team in ../teams/*/; do python3 ../team.py pack "$team"; done
+          ls -l
+      - name: Put the zips on the release
+        run: |
+          cat > notes.md <<END
+          A zip of each team's folder, made from [the text here]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$GITHUB_SHA/teams). It is made anew whenever a team changes.
+
+          In Jinson, open **Experts**, choose **Export or import**, and pick the zip. Our own four teams are in Jinson already, under **Ready-made teams**.
+
+          **Look before you trust.** An expert's helpers are programs that run on your computer with your rights. Read the team's folder first. A team arrives switched off, and no helper runs before you approve it.
+          END
+          if gh release view teams >/dev/null 2>&1; then
+            gh api --silent -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/teams" -f sha="$GITHUB_SHA" -F force=true
+            gh release edit teams --title "The teams, as zips" --notes-file notes.md
+          else
+            gh release create teams --target "$GITHUB_SHA" --title "The teams, as zips" --notes-file notes.md
+          fi
+          gh release upload teams out/*.jinson.zip --clobber
+          # a team that is no longer here
+          gh release view teams --json assets --jq '.assets[].name' | while read -r name; do
+            [ -e "out/$name" ] || gh release delete-asset teams "$name" --yes
+          done
