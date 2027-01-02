@@ -1,5 +1,5 @@
 format = 1
-made = "2026-12-29"
+made = "2027-01-01"
 history = false
 
 [[item]]
@@ -80,7 +80,7 @@ made = true
 text = """
 - What the team needs, each part, how it is made and what to do without it. Whoever finds something missing looks with `setup` first: most often it is there and only has to be allowed.
 - The folder `~/Documents/Jinson teams/projects`, with a folder for each project. The Studio lead makes a project with `project-files`, `new`. The user allows the folder `~/Documents/Jinson teams` once, under Files.
-- A Python of its own for programs with windows, in `~/Documents/Jinson teams/python`. The user makes it once, in a terminal; `qt-run` says the two commands where it is missing. Without it nothing can be looked at, tested or built: say so before the work begins, not after the design.
+- A Python of its own for programs with windows, in `~/Documents/Jinson teams/python`. It is made once: where it is missing, `qt-run` says the command, and whoever finds that gives it to `ask_user` as its `run`, so that the user only has to say yes. Without it nothing can be looked at, tested or built: say so before the work begins, not after the design.
 - The helpers, Python that needs only Python 3 for itself (Jinson finds it, whatever it is called on this computer). Each of us has a copy of its own, and the user approves each. Their input is a JSON object with `do` and `project`, and each README holds every input.
 - `project-files` lists, reads, writes and takes away files of a project. `project-git` keeps the history, on this computer only; it needs `git`, 2.28 or newer. `team-board` is where we talk to each other, kept in the project as `TEAM.md`. `qt-run` has the kit of widgets, and checks, tests, looks at and builds the program; its `help` says how a program is laid out and what makes a window good.
 - `qt-run` runs a project's code only shut away, with bubblewrap (`bwrap`), without the network, the user's files and the screen. Without bubblewrap no code is run: the user installs it with the system's package manager.

@@ -2,7 +2,7 @@
 
 Checks, tests, looks at and builds a program with windows, in Python with Qt (PySide6), and gives it a kit for windows of one piece. Before anything else, {"do": "help"} says all of it: how the program's files are laid out, what is in the kit and how it is used, what makes a window good, how a test is written. Input: {"do": "help" | "kit" | "check" | "tests" | "look" | "build", "project": "my-desk"}; for look also "file": "mockups/board.py", "steps": [["click", "Add"], ["type", "Title", "Ada"]], "look": "dark", "tour": true, "width": 1280, "height": 800, "home": "tests/home", "picture": "board". It runs shut away: no network, none of the user's files, no screen. What may be done depends on whose helper it is.
 
-It needs bubblewrap, and a Python of its own with PySide6, QtAwesome and PyInstaller, in the folder `python` beside the projects. It is made once, by the user: where it is missing, this helper says how.
+It needs bubblewrap, and a Python of its own with PySide6, QtAwesome and PyInstaller, in the folder `python` beside the projects. It is made once: where it is missing, this helper says the command, for `ask_user` and its `run`.
 
 ## The program's files
 

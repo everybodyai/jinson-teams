@@ -61,8 +61,9 @@ def own_python(r):
     """The Python with Qt in it: its folder."""
     at = Path(r.get("python") or Path(r["projects"]).resolve().parent / "python").resolve()
     if not next(at.glob("lib/python3*/site-packages/PySide6/QtWidgets.abi3.so"), None):
-        raise Wrong(f"there is no Python with Qt in {at}: tell the user that it takes, once,\n"
-                    f'"{sys.executable}" -m venv "{at}"\n"{at}/bin/pip" install {WITH}')
+        raise Wrong(f"there is no Python with Qt in {at}. One command makes it, once. As an expert, give it to ask_user as its "
+                    "`run`, word for word: the user only says yes, and it is run for them.\n"
+                    f'"{sys.executable}" -m venv "{at}" && "{at}/bin/pip" install {WITH}')
     return at
 
 
